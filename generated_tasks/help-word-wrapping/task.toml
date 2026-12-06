@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click/formatting.py", "/app/src/click/_textwrap.py"]
+
+[task]
+name = "innodata/help-word-wrapping"
+version = "1.0.0"
+description = "Keep hyphenated and long words whole in Click help text"
+authors = []
+keywords = ["click", "python", "help", "formatting"]
+
+[metadata]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

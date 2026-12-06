@@ -1,0 +1,117 @@
+diff --git a/tests/test_testing.py b/tests/test_testing.py
+index 808b0ef..c85683f 100644
+--- a/tests/test_testing.py
++++ b/tests/test_testing.py
+@@ -89,6 +89,50 @@ def test_echo_stdin_prompts():
+     assert result.output == "Foo: one\nBar: two\nfoo=one, bar=two\n"
+ 
+ 
++@pytest.mark.parametrize(
++    ("data", "echo", "read"),
++    [
++        pytest.param("bar\n\x04", "bar\n^D\n", b"bar\n", id="eot-ends-input"),
++        pytest.param("bar\n\x1a", "bar\n^Z\n", b"bar\n", id="sub-ends-input"),
++        pytest.param("\x04", "^D\n", b"", id="eot-alone"),
++        pytest.param("bar\x04baz\n", "bar^D\nbaz\n", b"barbaz\n", id="eot-mid-chunk"),
++        pytest.param("bar\n", "bar\n", b"bar\n", id="no-control-byte"),
++    ],
++)
++def test_echo_stdin_control_bytes(data, echo, read):
++    """A control byte of `<stdin>` is echoed to `<stdout>` in caret notation and
++    removed from the command.
++    """
++
++    @click.command()
++    def test():
++        click.echo(repr(_get_binary_stream("stdin").read()))
++
++    result = CliRunner(echo_stdin=True).invoke(test, input=data)
++    assert not result.exception
++    assert result.output == f"{echo}{read!r}\n"
++
++
++@pytest.mark.parametrize(
++    "read_lines",
++    [
++        pytest.param(lambda: list(sys.stdin), id="text"),
++        pytest.param(lambda: list(_get_binary_stream("stdin")), id="binary"),
++        pytest.param(lambda: _get_binary_stream("stdin").readlines(), id="readlines"),
++    ],
++)
++def test_echo_stdin_control_byte_is_not_a_line(read_lines):
++    """A control byte that ends `<stdin>` is not handed over as a last line."""
++
++    @click.command()
++    def test():
++        click.echo(len(read_lines()))
++
++    result = CliRunner(echo_stdin=True).invoke(test, input="bar\nbaz\n\x04")
++    assert not result.exception
++    assert result.output == "bar\nbaz\n^D\n2\n"
++
++
+ def test_runner_with_stream():
+     @click.command()
+     def test():
+@@ -269,6 +313,7 @@ def test_with_echo_via_pager():
+ 
+ 
+ def test_exit_code_and_output_from_sys_exit():
++    # See issue #362
+     @click.command()
+     def cli_string():
+         click.echo("hello world")
+@@ -480,9 +525,9 @@ def test_tempdir_replacement_pattern(runner, tmp_path):
+ def test_tempdir_isolation_is_thread_safe():
+     """The recommended replacement is thread-safe, unlike ``isolated_filesystem()``.
+ 
+-    Each thread owns a ``tempfile.TemporaryDirectory`` and works through absolute paths,
+-    so there is no ``os.chdir`` and no process-global CWD race (the reason
+-    ``isolated_filesystem()`` is not thread-safe).
++    Each thread owns a ``tempfile.TemporaryDirectory`` and works through
++    absolute paths, so there is no ``os.chdir`` and no process-global CWD race
++    (the reason ``isolated_filesystem()`` is not thread-safe, issue #3501).
+ 
+     ``invoke()`` is deliberately not called concurrently here: it redirects the
+     process-global standard streams, so parallel invocations in one process
+@@ -651,7 +696,7 @@ def test_capture_fd_os_write():
+ 
+ @needs_fd_capture
+ def test_capture_fd_stale_reference():
+-    """capture='fd' captures writes from stale stdout references.
++    """capture='fd' captures writes from stale stdout references (issue #2874).
+ 
+     Simulates ``from sys import stdout`` at import time, which grabs
+     the real stdout connected to fd 1.  The stale object's underlying
+@@ -677,8 +722,8 @@ def test_capture_fd_stale_reference():
+ 
+ @needs_fd_capture
+ def test_capture_fd_logging_handler(tmp_path):
+-    """capture='fd' captures logging output from a handler holding a stale stderr
+-    reference.
++    """capture='fd' captures logging output from a handler holding a stale
++    stderr reference (issue #2827).
+ 
+     stdlib logging.StreamHandler grabs sys.stderr at configuration time.
+     Under normal CliRunner (sys-level capture), the handler still writes
+@@ -723,7 +768,7 @@ def test_capture_fd_logging_handler(tmp_path):
+ 
+ @needs_fd_capture
+ def test_capture_fd_faulthandler():
+-    """faulthandler.enable() works with capture='fd'."""
++    """faulthandler.enable() works with capture='fd' (issue #2865)."""
+ 
+     @click.command()
+     def cli():
+@@ -737,8 +782,9 @@ def test_capture_fd_faulthandler():
+ 
+ 
+ def test_capture_sys_fileno_raises():
+-    """capture='sys' leaves fileno() raising UnsupportedOperation, so user code that
+-    does ``os.dup2(w, sys.stdout.fileno())`` cannot mutate the host runner's stdout.
++    """capture='sys' leaves fileno() raising UnsupportedOperation, so user
++    code that does ``os.dup2(w, sys.stdout.fileno())`` cannot mutate the host
++    runner's stdout (issue #3384).
+     """
+ 
+     @click.command()

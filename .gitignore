@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.git/
+click/
+click-baseline/
+jobs/
+.pytest_cache/

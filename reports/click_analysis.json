@@ -1,0 +1,3339 @@
+{
+  "name": "click-baseline",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "modules": [
+    "src\\click\\core.py",
+    "src\\click\\decorators.py",
+    "src\\click\\exceptions.py",
+    "src\\click\\formatting.py",
+    "src\\click\\globals.py",
+    "src\\click\\parser.py",
+    "src\\click\\shell_completion.py",
+    "src\\click\\termui.py",
+    "src\\click\\testing.py",
+    "src\\click\\types.py",
+    "src\\click\\utils.py",
+    "src\\click\\_compat.py",
+    "src\\click\\_termui_impl.py",
+    "src\\click\\_textwrap.py",
+    "src\\click\\_utils.py",
+    "src\\click\\_winconsole.py",
+    "src\\click\\__init__.py"
+  ],
+  "functions": [
+    {
+      "name": "_complete_visible_commands",
+      "module": "src\\click\\core.py",
+      "docstring": "List all the subcommands of a group that start with the\nincomplete value and aren't hidden.\n\n:param ctx: Invocation context for the group.\n:param incomplete: Value being completed. May be empty."
+    },
+    {
+      "name": "_check_nested_chain",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_echo_aborted",
+      "module": "src\\click\\core.py",
+      "docstring": "Write the final abort message to standard error."
+    },
+    {
+      "name": "_format_deprecated_label",
+      "module": "src\\click\\core.py",
+      "docstring": "Return the parenthesized deprecation label shown in help text."
+    },
+    {
+      "name": "_format_deprecated_suffix",
+      "module": "src\\click\\core.py",
+      "docstring": "Return the trailing reason for a ``DeprecationWarning`` message,\nprefixed with a space, or an empty string when no reason was given."
+    },
+    {
+      "name": "batch",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "augment_usage_errors",
+      "module": "src\\click\\core.py",
+      "docstring": "Context manager that attaches extra information to exceptions."
+    },
+    {
+      "name": "iter_params_for_processing",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns all declared parameters in the order they should be processed.\n\nThe declared parameters are re-shuffled depending on the order in which\nthey were invoked, as well as the eagerness of each parameters.\n\nThe invocation order takes precedence over the declaration order. I.e. the\norder in which the user provided them to the CLI is respected.\n\nThis behavior and its effect on callback evaluation is detailed at:\nhttps://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order"
+    },
+    {
+      "name": "_check_iter",
+      "module": "src\\click\\core.py",
+      "docstring": "Check if the value is iterable but not a string. Raises a type\nerror, or return an iterator over the value."
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "sort_key",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "protected_args",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\core.py",
+      "docstring": "Gather information that could be useful for a tool generating\nuser-facing documentation. This traverses the entire CLI\nstructure.\n\n.. code-block:: python\n\n    with Context(cli) as ctx:\n        info = ctx.to_info_dict()\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__enter__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__exit__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "scope",
+      "module": "src\\click\\core.py",
+      "docstring": "This helper method can be used with the context object to promote\nit to the current thread local (see :func:`get_current_context`).\nThe default behavior of this is to invoke the cleanup functions which\ncan be disabled by setting `cleanup` to `False`.  The cleanup\nfunctions are typically used for things such as closing file handles.\n\nIf the cleanup is intended the context object can also be directly\nused as a context manager.\n\nExample usage::\n\n    with ctx.scope():\n        assert get_current_context() is ctx\n\nThis is equivalent::\n\n    with ctx:\n        assert get_current_context() is ctx\n\n.. versionadded:: 5.0\n\n:param cleanup: controls if the cleanup functions should be run or\n                not.  The default is to run these functions.  In\n                some situations the context only wants to be\n                temporarily pushed in which case this can be disabled.\n                Nested pushes automatically defer the cleanup."
+    },
+    {
+      "name": "meta",
+      "module": "src\\click\\core.py",
+      "docstring": "This is a dictionary which is shared with all the contexts\nthat are nested.  It exists so that click utilities can store some\nstate here if they need to.  It is however the responsibility of\nthat code to manage this dictionary well.\n\nThe keys are supposed to be unique dotted strings.  For instance\nmodule paths are a good choice for it.  What is stored in there is\nirrelevant for the operation of click.  However what is important is\nthat code that places data here adheres to the general semantics of\nthe system.\n\nExample usage::\n\n    LANG_KEY = f'{__name__}.lang'\n\n    def set_language(value):\n        ctx = get_current_context()\n        ctx.meta[LANG_KEY] = value\n\n    def get_language():\n        return get_current_context().meta.get(LANG_KEY, 'en_US')\n\n.. versionadded:: 5.0"
+    },
+    {
+      "name": "make_formatter",
+      "module": "src\\click\\core.py",
+      "docstring": "Creates the :class:`~click.HelpFormatter` for the help and\nusage output.\n\nTo quickly customize the formatter class used without overriding\nthis method, set the :attr:`formatter_class` attribute.\n\n.. versionchanged:: 8.0\n    Added the :attr:`formatter_class` attribute."
+    },
+    {
+      "name": "with_resource",
+      "module": "src\\click\\core.py",
+      "docstring": "Register a resource as if it were used in a ``with``\nstatement. The resource will be cleaned up when the context is\npopped.\n\nUses :meth:`contextlib.ExitStack.enter_context`. It calls the\nresource's ``__enter__()`` method and returns the result. When\nthe context is popped, it closes the stack, which calls the\nresource's ``__exit__()`` method.\n\nTo register a cleanup function for something that isn't a\ncontext manager, use :meth:`call_on_close`. Or use something\nfrom :mod:`contextlib` to turn it into a context manager first.\n\n.. code-block:: python\n\n    @click.group()\n    @click.option(\"--name\")\n    @click.pass_context\n    def cli(ctx):\n        ctx.obj = ctx.with_resource(connect_db(name))\n\n:param context_manager: The context manager to enter.\n:return: Whatever ``context_manager.__enter__()`` returns.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "call_on_close",
+      "module": "src\\click\\core.py",
+      "docstring": "Register a function to be called when the context tears down.\n\nThis can be used to close resources opened during the script\nexecution. Resources that support Python's context manager\nprotocol which would be used in a ``with`` statement should be\nregistered with :meth:`with_resource` instead.\n\n:param f: The function to execute on teardown."
+    },
+    {
+      "name": "close",
+      "module": "src\\click\\core.py",
+      "docstring": "Invoke all close callbacks registered with\n:meth:`call_on_close`, and exit all context managers entered\nwith :meth:`with_resource`."
+    },
+    {
+      "name": "_close_with_exception_info",
+      "module": "src\\click\\core.py",
+      "docstring": "Unwind the exit stack by calling its :meth:`__exit__` providing the exception\ninformation to allow for exception handling by the various resources registered\nusing :meth;`with_resource`\n\n:return: Whatever ``exit_stack.__exit__()`` returns."
+    },
+    {
+      "name": "command_path",
+      "module": "src\\click\\core.py",
+      "docstring": "The computed command path.  This is used for the ``usage``\ninformation on the help page.  It's automatically created by\ncombining the info names of the chain of contexts to the root."
+    },
+    {
+      "name": "find_root",
+      "module": "src\\click\\core.py",
+      "docstring": "Finds the outermost context."
+    },
+    {
+      "name": "find_object",
+      "module": "src\\click\\core.py",
+      "docstring": "Finds the closest object of a given type."
+    },
+    {
+      "name": "ensure_object",
+      "module": "src\\click\\core.py",
+      "docstring": "Like :meth:`find_object` but sets the innermost object to a\nnew instance of `object_type` if it does not exist."
+    },
+    {
+      "name": "_default_map_has",
+      "module": "src\\click\\core.py",
+      "docstring": "Check if :attr:`default_map` contains a real value for ``name``.\n\nReturns ``False`` when the key is absent, the map is ``None``,\n``name`` is ``None``, or the stored value is the internal\n:data:`UNSET` sentinel."
+    },
+    {
+      "name": "lookup_default",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "lookup_default",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "lookup_default",
+      "module": "src\\click\\core.py",
+      "docstring": "Get the default for a parameter from :attr:`default_map`.\n\n:param name: Name of the parameter.\n:param call: If the default is a callable, call it. Disable to\n    return the callable instead.\n\n.. versionchanged:: 8.0\n    Added the ``call`` parameter."
+    },
+    {
+      "name": "fail",
+      "module": "src\\click\\core.py",
+      "docstring": "Aborts the execution of the program with a specific error\nmessage.\n\n:param message: the error message to fail with."
+    },
+    {
+      "name": "abort",
+      "module": "src\\click\\core.py",
+      "docstring": "Aborts the script."
+    },
+    {
+      "name": "exit",
+      "module": "src\\click\\core.py",
+      "docstring": "Exits the application with a given exit code.\n\n.. versionchanged:: 8.2\n    Callbacks and context managers registered with :meth:`call_on_close`\n    and :meth:`with_resource` are closed before exiting."
+    },
+    {
+      "name": "get_usage",
+      "module": "src\\click\\core.py",
+      "docstring": "Helper method to get formatted usage string for the current\ncontext and command."
+    },
+    {
+      "name": "get_help",
+      "module": "src\\click\\core.py",
+      "docstring": "Helper method to get formatted help page for the current\ncontext and command."
+    },
+    {
+      "name": "_make_sub_context",
+      "module": "src\\click\\core.py",
+      "docstring": "Create a new context of the same type as this context, but\nfor a new command.\n\n:meta private:"
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\core.py",
+      "docstring": "Invokes a command callback in exactly the way it expects.  There\nare two ways to invoke this method:\n\n1.  the first argument can be a callback and all other arguments and\n    keyword arguments are forwarded directly to the function.\n2.  the first argument is a click command object.  In that case all\n    arguments are forwarded as well but proper click parameters\n    (options and click arguments) must be keyword arguments and Click\n    will fill in defaults.\n\n.. versionchanged:: 8.0\n    All ``kwargs`` are tracked in :attr:`params` so they will be\n    passed if :meth:`forward` is called at multiple levels.\n\n.. versionchanged:: 3.2\n    A new context is created, and missing arguments use default values."
+    },
+    {
+      "name": "forward",
+      "module": "src\\click\\core.py",
+      "docstring": "Similar to :meth:`invoke` but fills in default keyword\narguments from the current context if the other command expects\nit.  This cannot invoke callbacks directly, only other commands.\n\n.. versionchanged:: 8.0\n    All ``kwargs`` are tracked in :attr:`params` so they will be\n    passed if ``forward`` is called at multiple levels."
+    },
+    {
+      "name": "set_parameter_source",
+      "module": "src\\click\\core.py",
+      "docstring": "Set the source of a parameter. This indicates the location\nfrom which the value of the parameter was obtained.\n\n:param name: The name of the parameter.\n:param source: A member of :class:`~click.core.ParameterSource`."
+    },
+    {
+      "name": "get_parameter_source",
+      "module": "src\\click\\core.py",
+      "docstring": "Get the source of a parameter. This indicates the location\nfrom which the value of the parameter was obtained.\n\nThis can be useful for determining when a user specified a value\non the command line that is the same as the default value. It\nwill be :attr:`~click.core.ParameterSource.DEFAULT` only if the\nvalue was actually taken from the default.\n\n:param name: The name of the parameter.\n:rtype: ParameterSource\n\n.. versionchanged:: 8.0\n    Returns ``None`` if the parameter was not provided from any\n    source."
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_usage",
+      "module": "src\\click\\core.py",
+      "docstring": "Formats the usage line into a string and returns it.\n\nCalls :meth:`format_usage` internally."
+    },
+    {
+      "name": "get_params",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_usage",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes the usage line into the formatter.\n\nThis is a low-level method called by :meth:`get_usage`."
+    },
+    {
+      "name": "collect_usage_pieces",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns all the pieces that go into the usage line and returns\nit as a list of strings."
+    },
+    {
+      "name": "get_help_option_names",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the names for the help option.\n\nDrops duplicates and names already reserved by another parameter. Order of\n:attr:`Context.help_option_names` is preserved, so the result is stable.\n\n.. versionchanged:: 8.5.0\n    Names keep their declaration order."
+    },
+    {
+      "name": "get_help_option",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the help option object.\n\nSkipped if :attr:`add_help_option` is ``False``.\n\n.. versionchanged:: 8.5.0\n    The help option stores its value under the reserved name\n    ``_click_default_help``, so a parameter named ``help`` no\n    longer breaks parsing.\n\n.. versionchanged:: 8.1.8\n    The help option is now cached to avoid creating it multiple times."
+    },
+    {
+      "name": "make_parser",
+      "module": "src\\click\\core.py",
+      "docstring": "Creates the underlying option parser for this command."
+    },
+    {
+      "name": "get_help",
+      "module": "src\\click\\core.py",
+      "docstring": "Formats the help into a string and returns it.\n\nCalls :meth:`format_help` internally."
+    },
+    {
+      "name": "get_short_help_str",
+      "module": "src\\click\\core.py",
+      "docstring": "Gets short help for the command or makes it by shortening the\nlong help string."
+    },
+    {
+      "name": "format_help",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes the help into the formatter if it exists.\n\nThis is a low-level method called by :meth:`get_help`.\n\nThis calls the following methods:\n\n-   :meth:`format_usage`\n-   :meth:`format_help_text`\n-   :meth:`format_arguments`\n-   :meth:`format_options`\n-   :meth:`format_epilog`"
+    },
+    {
+      "name": "format_help_text",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes the help text to the formatter if it exists."
+    },
+    {
+      "name": "format_options",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes all the options into the formatter if they exist."
+    },
+    {
+      "name": "format_arguments",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes all arguments into the formatter, if at least one is documented.\n\nAn argument with no help gets an empty description, the same way an option\nwith no help does. That keeps the section an exhaustive list of the\npositional arguments, matching the usage line."
+    },
+    {
+      "name": "format_epilog",
+      "module": "src\\click\\core.py",
+      "docstring": "Writes the epilog into the formatter if it exists."
+    },
+    {
+      "name": "make_context",
+      "module": "src\\click\\core.py",
+      "docstring": "This function when given an info name and arguments will kick\noff the parsing and create a new :class:`Context`.  It does not\ninvoke the actual command callback though.\n\nTo quickly customize the context class used without overriding\nthis method, set the :attr:`context_class` attribute.\n\n:param info_name: the info name for this invocation.  Generally this\n                  is the most descriptive name for the script or\n                  command.  For the toplevel script it's usually\n                  the name of the script, for commands below it's\n                  the name of the command.\n:param args: the arguments to parse as list of strings.\n:param parent: the parent context if available.\n:param extra: extra keyword arguments forwarded to the context\n              constructor.\n\n.. versionchanged:: 8.0\n    Added the :attr:`context_class` attribute."
+    },
+    {
+      "name": "parse_args",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\core.py",
+      "docstring": "Given a context, this invokes the attached callback (if it exists)\nin the right way."
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\core.py",
+      "docstring": "Return a list of completions for the incomplete value. Looks\nat the names of options and chained multi-commands.\n\nAny command could be part of a chained multi-command, so sibling\ncommands are valid at any point during command completion.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "main",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "main",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "main",
+      "module": "src\\click\\core.py",
+      "docstring": "This is the way to invoke a script with all the bells and\nwhistles as a command line application.  This will always terminate\nthe application after a call.  If this is not wanted, ``SystemExit``\nneeds to be caught.\n\nThis method is also available by directly calling the instance of\na :class:`Command`.\n\n:param args: the arguments that should be used for parsing.  If not\n             provided, ``sys.argv[1:]`` is used.\n:param prog_name: the program name that should be used.  By default\n                  the program name is constructed by taking the file\n                  name from ``sys.argv[0]``.\n:param complete_var: the environment variable that controls the\n                     bash completion support.  The default is\n                     ``\"_<prog_name>_COMPLETE\"`` with prog_name in\n                     uppercase.\n:param standalone_mode: the default behavior is to invoke the script\n                        in standalone mode.  Click will then\n                        handle exceptions and convert them into\n                        error messages and the function will never\n                        return but shut down the interpreter.  If\n                        this is set to `False` they will be\n                        propagated to the caller and the return\n                        value of this function is the return value\n                        of :meth:`invoke`.\n:param windows_expand_args: Expand glob patterns, user dir, and\n    env vars in command line args on Windows.\n:param extra: extra keyword arguments are forwarded to the context\n              constructor.  See :class:`Context` for more information.\n\n.. versionchanged:: 8.0.1\n    Added the ``windows_expand_args`` parameter to allow\n    disabling command line arg expansion on Windows.\n\n.. versionchanged:: 8.0\n    When taking arguments from ``sys.argv`` on Windows, glob\n    patterns, user dir, and env vars are expanded.\n\n.. versionchanged:: 3.0\n   Added the ``standalone_mode`` parameter."
+    },
+    {
+      "name": "_main_shell_completion",
+      "module": "src\\click\\core.py",
+      "docstring": "Check if the shell is asking for tab completion, process\nthat, then exit early. Called from :meth:`main` before the\nprogram is invoked.\n\n:param prog_name: Name of the executable in the shell.\n:param complete_var: Name of the environment variable that holds\n    the completion instruction. Defaults to\n    ``_{PROG_NAME}_COMPLETE``.\n\n.. versionchanged:: 8.2.0\n    Dots (``.``) in ``prog_name`` are replaced with underscores (``_``)."
+    },
+    {
+      "name": "__call__",
+      "module": "src\\click\\core.py",
+      "docstring": "Alias for :meth:`main`."
+    },
+    {
+      "name": "__subclasscheck__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__instancecheck__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "add_command",
+      "module": "src\\click\\core.py",
+      "docstring": "Registers another :class:`Command` with this group.  If the name\nis not provided, the name of the command is used."
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\core.py",
+      "docstring": "A shortcut decorator for declaring and attaching a command to\nthe group. This takes the same arguments as :func:`command` and\nimmediately registers the created command with this group by\ncalling :meth:`add_command`.\n\nTo customize the command class used, set the\n:attr:`command_class` attribute.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.0\n    Added the :attr:`command_class` attribute."
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\core.py",
+      "docstring": "A shortcut decorator for declaring and attaching a group to\nthe group. This takes the same arguments as :func:`group` and\nimmediately registers the created group with this group by\ncalling :meth:`add_command`.\n\nTo customize the group class used, set the :attr:`group_class`\nattribute.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.0\n    Added the :attr:`group_class` attribute."
+    },
+    {
+      "name": "result_callback",
+      "module": "src\\click\\core.py",
+      "docstring": "Adds a result callback to the command.  By default if a\nresult callback is already registered this will chain them but\nthis can be disabled with the `replace` parameter.  The result\ncallback is invoked with the return value of the subcommand\n(or the list of return values from all subcommands if chaining\nis enabled) as well as the parameters as they would be passed\nto the main callback.\n\nExample::\n\n    @click.group()\n    @click.option('-i', '--input', default=23)\n    def cli(input):\n        return 42\n\n    @cli.result_callback()\n    def process_result(result, input):\n        return result + input\n\n:param replace: if set to `True` an already existing result\n                callback will be removed.\n\n.. versionchanged:: 8.0\n    Renamed from ``resultcallback``.\n\n.. versionadded:: 3.0"
+    },
+    {
+      "name": "get_command",
+      "module": "src\\click\\core.py",
+      "docstring": "Given a context and a command name, this returns a :class:`Command`\nobject if it exists or returns ``None``."
+    },
+    {
+      "name": "list_commands",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns a list of subcommand names in the order they should appear."
+    },
+    {
+      "name": "collect_usage_pieces",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_options",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_commands",
+      "module": "src\\click\\core.py",
+      "docstring": "Extra format methods for multi methods that adds all the commands\nafter the options."
+    },
+    {
+      "name": "parse_args",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "resolve_command",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\core.py",
+      "docstring": "Return a list of completions for the incomplete value. Looks\nat the names of options, subcommands, and chained\nmulti-commands.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "add_source",
+      "module": "src\\click\\core.py",
+      "docstring": "Add a group as a source of commands."
+    },
+    {
+      "name": "get_command",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "list_commands",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_hide_unset",
+      "module": "src\\click\\core.py",
+      "docstring": "Present the internal :data:`UNSET` sentinel as ``None`` at a boundary that\nexposes a parameter's value (introspection, prompts), keeping the sentinel an\nimplementation detail."
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\core.py",
+      "docstring": "Gather information that could be useful for a tool generating\nuser-facing documentation.\n\nUse :meth:`click.Context.to_info_dict` to traverse the entire\nCLI structure.\n\n.. versionchanged:: 8.3.0\n    Returns ``None`` for the :attr:`default` if it was not set.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_parse_decls",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "human_readable_name",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the human readable name of this parameter.  This is the\nsame as the name for options, but the metavar for arguments."
+    },
+    {
+      "name": "make_metavar",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_default",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_default",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_default",
+      "module": "src\\click\\core.py",
+      "docstring": "Get the default for the parameter. Tries\n:meth:`Context.lookup_default` first, then the local default.\n\n:param ctx: Current context.\n:param call: If the default is a callable, call it. Disable to\n    return the callable instead.\n\n.. versionchanged:: 8.0.2\n    Type casting is no longer performed when getting a default.\n\n.. versionchanged:: 8.0.1\n    Type casting can fail in resilient parsing mode. Invalid\n    defaults will not prevent showing help text.\n\n.. versionchanged:: 8.0\n    Looks at ``ctx.default_map`` first.\n\n.. versionchanged:: 8.0\n    Added the ``call`` parameter."
+    },
+    {
+      "name": "add_to_parser",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "consume_value",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the parameter value produced by the parser.\n\nIf the parser did not produce a value from user input, the value is either\nsourced from the environment variable, the default map, or the parameter's\ndefault value. In that order of precedence.\n\nIf no value is found, an internal sentinel value is returned.\n\n:meta private:"
+    },
+    {
+      "name": "type_cast_value",
+      "module": "src\\click\\core.py",
+      "docstring": "Convert and validate a value against the parameter's\n:attr:`type`, :attr:`multiple`, and :attr:`nargs`."
+    },
+    {
+      "name": "value_is_missing",
+      "module": "src\\click\\core.py",
+      "docstring": "A value is considered missing if:\n\n- it is :attr:`UNSET`,\n- or if it is an empty sequence while the parameter is suppose to have\n  non-single value (i.e. :attr:`nargs` is not ``1`` or :attr:`multiple` is\n  set).\n\n:meta private:"
+    },
+    {
+      "name": "process_value",
+      "module": "src\\click\\core.py",
+      "docstring": "Process the value of this parameter:\n\n1. Type cast the value using :meth:`type_cast_value`.\n2. Check if the value is missing (see: :meth:`value_is_missing`), and raise\n   :exc:`MissingParameter` if it is required.\n3. If a :attr:`callback` is set, call it to have the value replaced by the\n   result of the callback. If the value was not set, the callback receive\n   ``None``. This keep the legacy behavior as it was before the introduction of\n   the :attr:`UNSET` sentinel.\n\n:meta private:"
+    },
+    {
+      "name": "resolve_envvar_value",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the value found in the environment variable(s) attached to this\nparameter.\n\nEnvironment variables values are `always returned as strings\n<https://docs.python.org/3/library/os.html#os.environ>`_.\n\nThis method returns ``None`` if:\n\n- the :attr:`envvar` property is not set on the :class:`Parameter`,\n- the environment variable is not found in the environment,\n- the variable is found in the environment but its value is empty (i.e. the\n  environment variable is present but has an empty string).\n\nIf :attr:`envvar` is setup with multiple environment variables,\nthen only the first non-empty value is returned.\n\n.. caution::\n\n    The raw value extracted from the environment is not normalized and is\n    returned as-is. Any normalization or reconciliation is performed later by\n    the :class:`Parameter`'s :attr:`type`.\n\n:meta private:"
+    },
+    {
+      "name": "value_from_envvar",
+      "module": "src\\click\\core.py",
+      "docstring": "Process the raw environment variable string for this parameter.\n\nReturns the string as-is or splits it into a sequence of strings if the\nparameter is expecting multiple values (i.e. its :attr:`nargs` property is set\nto a value other than ``1``).\n\n:meta private:"
+    },
+    {
+      "name": "handle_parse_result",
+      "module": "src\\click\\core.py",
+      "docstring": "Process the value produced by the parser from user input.\n\nAlways process the value through the Parameter's :attr:`type`, wherever it\ncomes from.\n\nIf the parameter is deprecated, this method warn the user about it. But only if\nthe value has been explicitly set by the user (and as such, is not coming from\na default).\n\n:meta private:"
+    },
+    {
+      "name": "get_help_record",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_usage_pieces",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_error_hint",
+      "module": "src\\click\\core.py",
+      "docstring": "Get a stringified version of the param for use in error messages to\nindicate which param caused the error.\n\n.. versionchanged:: 8.4.0\n    ``ctx`` can be ``None``."
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\core.py",
+      "docstring": "Return a list of completions for the incomplete value. If a\n``shell_complete`` function was given during init, it is used.\nOtherwise, the :attr:`type`\n:meth:`~click.types.ParamType[t.Any].shell_complete` function is used.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "is_bool_flag",
+      "module": "src\\click\\core.py",
+      "docstring": "``True`` when this option is a flag with a boolean type.\n\nDerived from :attr:`is_flag` and :attr:`type`; computed on access so it cannot\ndrift if a subclass replaces :attr:`type` after construction."
+    },
+    {
+      "name": "flag_activation_value",
+      "module": "src\\click\\core.py",
+      "docstring": "Value the function receives when this flag is activated on the command line.\n\nResolves a missing :attr:`flag_value` to ``True`` for actual flag options and\n``None`` otherwise. Used by the parser bridge (:meth:`add_to_parser`) and the\nruntime (:meth:`consume_value`) so :attr:`flag_value` can keep the :data:`UNSET`\nsentinel for \"did the user pass one?\" introspection."
+    },
+    {
+      "name": "_infer_flag_kind",
+      "module": "src\\click\\core.py",
+      "docstring": "Resolve ``is_flag`` and the parser hint ``_flag_needs_value``.\n\nReturns ``(is_flag, flag_needs_value)``, where ``_flag_needs_value`` tells the\nparser that the value of this option can be omitted: the option then prompts for\na value if ``prompt`` is set, and otherwise uses its flag value. The parser uses\nit to decide whether to treat the next CLI token as the option's value or as a\nnew option. If ``prompt`` is enabled with ``prompt_required=False``, it opens\nthe door for an interactive value, hence the initial condition."
+    },
+    {
+      "name": "_pick_type",
+      "module": "src\\click\\core.py",
+      "docstring": "Pick the final :class:`ParamType` for this option.\n\n:meth:`Parameter.__init__` already stored ``self.type`` from the explicit\n``type`` argument or from ``default``. This method either returns that as-is, or\noverrides it for flag and count options (which are inferred from ``flag_value``\nrather than ``default``)."
+    },
+    {
+      "name": "_resolve_lazy_default",
+      "module": "src\\click\\core.py",
+      "docstring": "Apply lazy auto-derivations to a default-style value.\n\nShared between :meth:`get_default` (the runtime path) and :meth:`to_info_dict`\n(the introspection path) so the two views cannot drift apart. Callables are\n*not* invoked here: that is :meth:`get_default`'s responsibility. Rules:\n\n* ``UNSET`` resolves to ``False`` for a non-required boolean flag, and to ``()``\n  for a non-required, non-prompted multi flag.\n* ``True`` resolves to :attr:`flag_value` for a non-boolean flag (the \"activate\n  this flag by default\" shorthand). Boolean flags keep ``True`` as a literal."
+    },
+    {
+      "name": "_validate",
+      "module": "src\\click\\core.py",
+      "docstring": "Raise :class:`TypeError` / :class:`ValueError` on illegal kwarg combinations.\n\nCalled once, after every other attribute has been assigned, so each check can\nread the final state."
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\core.py",
+      "docstring": ".. versionchanged:: 8.5.0\n    ``default`` and ``flag_value`` reflect the auto-derived values (``False``\n    for unset boolean-flag defaults, ``True`` for unset boolean-flag activation\n    values, etc.) when no explicit value was passed, matching what the function\n    would receive at call time.\n\n.. versionchanged:: 8.3.0\n    Returns ``None`` for the :attr:`flag_value` if it was not set."
+    },
+    {
+      "name": "get_default",
+      "module": "src\\click\\core.py",
+      "docstring": "Return the default value for this option.\n\nSeveral auto-derived defaults are resolved lazily here rather than eagerly in\n:meth:`__init__`. This keeps :attr:`default` raw at construction time, so\n``self.default is UNSET`` reliably answers \"did the user pass a default?\" for\nanything that needs to distinguish \"absent\" from a chosen value. The resolution\nrules live in :meth:`_resolve_lazy_default`.\n\n.. versionchanged:: 8.5.0\n    ``UNSET`` defaults for boolean and multi flags are now resolved here instead\n    of being coerced in :meth:`__init__`. Reading :attr:`default` directly\n    returns the user-supplied value (or ``UNSET`` if none was passed) rather\n    than the auto-derived one.\n\n.. versionchanged:: 8.3.3\n    ``default=True`` is no longer substituted with ``flag_value`` for boolean\n    flags, fixing negative boolean flags like\n    ``flag_value=False, default=True``."
+    },
+    {
+      "name": "get_error_hint",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_parse_decls",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "add_to_parser",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_help_spec",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the left column of the option's help record: its spellings\nand metavar, like ``-v, --verbose`` or ``-c, --config TEXT``.\n\nUnlike :meth:`get_help_record`, the spec is produced even when the\noption is :attr:`hidden`.\n\n.. versionadded:: 8.5.1"
+    },
+    {
+      "name": "get_help_record",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_help_extra",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "prompt_for_value",
+      "module": "src\\click\\core.py",
+      "docstring": "This is an alternative flow that can be activated in the full\nvalue processing if a value does not exist.  It will prompt the\nuser until a valid value exists and then returns the processed\nvalue as result."
+    },
+    {
+      "name": "resolve_envvar_value",
+      "module": "src\\click\\core.py",
+      "docstring": ":class:`Option` resolves its environment variable the same way as\n:func:`Parameter.resolve_envvar_value`, but it also supports\n:attr:`Context.auto_envvar_prefix`. If we could not find an environment from\nthe :attr:`envvar` property, we fallback on :attr:`Context.auto_envvar_prefix`\nto build dynamiccaly the environment variable name using the\n:python:`{ctx.auto_envvar_prefix}_{self.name.upper()}` template.\n\n:meta private:"
+    },
+    {
+      "name": "value_from_envvar",
+      "module": "src\\click\\core.py",
+      "docstring": "For :class:`Option`, this method processes the raw environment variable\nstring the same way as :func:`Parameter.value_from_envvar` does.\n\nBut in the case of non-boolean flags, the value is analyzed to determine if the\nflag is activated or not, and returns a boolean of its activation, or the\n:attr:`flag_value` if the latter is set.\n\nThis method also takes care of repeated options (i.e. options with\n:attr:`multiple` set to ``True``).\n\n:meta private:"
+    },
+    {
+      "name": "consume_value",
+      "module": "src\\click\\core.py",
+      "docstring": "For :class:`Option`, the value can be collected from an interactive prompt\nif the option is a flag that needs a value (and the :attr:`prompt` property is\nset).\n\nAdditionally, this method handles flag option that are activated without a\nvalue, in which case the :attr:`flag_value` is returned.\n\n:meta private:"
+    },
+    {
+      "name": "process_value",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "human_readable_name",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "make_metavar",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_parse_decls",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_usage_pieces",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_help_record",
+      "module": "src\\click\\core.py",
+      "docstring": "Returns the argument's help row: its metavar and its help text.\n\nUnlike :meth:`Option.get_help_record`, this never returns ``None``. An\nargument cannot be hidden, so an undocumented one still gets a row, with\nan empty description.\n\n.. versionchanged:: 8.5.1\n    Always returns a tuple. It used to return ``None`` when ``help`` was\n    not set."
+    },
+    {
+      "name": "get_error_hint",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "add_to_parser",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_process_result",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "check_iter",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "_write_opts",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "function",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\core.py",
+      "docstring": ""
+    },
+    {
+      "name": "pass_context",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument."
+    },
+    {
+      "name": "pass_obj",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system."
+    },
+    {
+      "name": "make_pass_decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Given an object type this creates a decorator that will work\nsimilar to :func:`pass_obj` but instead of passing the object of the\ncurrent context, it will find the innermost context of type\n:func:`object_type`.\n\nThis generates a decorator that works roughly like this::\n\n    from functools import update_wrapper\n\n    def decorator(f):\n        @pass_context\n        def new_func(ctx, *args, **kwargs):\n            obj = ctx.find_object(object_type)\n            return ctx.invoke(f, obj, *args, **kwargs)\n        return update_wrapper(new_func, f)\n    return decorator\n\n:param object_type: the type of the object to pass.\n:param ensure: if set to `True`, a new object will be created and\n               remembered on the context if it's not there yet."
+    },
+    {
+      "name": "pass_meta_key",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Create a decorator that passes a key from\n:attr:`click.Context.meta` as the first argument to the decorated\nfunction.\n\n:param key: Key in ``Context.meta`` to pass.\n:param doc_description: Description of the object being passed,\n    inserted into the decorator's docstring. Defaults to \"the 'key'\n    key from Context.meta\".\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "command",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Creates a new :class:`Command` and uses the decorated function as\ncallback.  This will also automatically attach all decorated\n:func:`option`\\s and :func:`argument`\\s as parameters to the command.\n\nThe name of the command defaults to the name of the function, converted to\nlowercase, with underscores ``_`` replaced by dashes ``-``, and the suffixes\n``_command``, ``_cmd``, ``_group``, and ``_grp`` are removed. For example,\n``init_data_command`` becomes ``init-data``.\n\nAll keyword arguments are forwarded to the underlying command class.\nFor the ``params`` argument, any decorated params are appended to\nthe end of the list.\n\nOnce decorated the function turns into a :class:`Command` instance\nthat can be invoked as a command line utility or be attached to a\ncommand :class:`Group`.\n\n:param name: The name of the command. Defaults to modifying the function's\n    name as described above.\n:param cls: The command class to create. Defaults to :class:`Command`.\n\n.. versionchanged:: 8.2\n    The suffixes ``_command``, ``_cmd``, ``_group``, and ``_grp`` are\n    removed when generating the name.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.1\n    The ``params`` argument can be used. Decorated params are\n    appended to the end of the list."
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "group",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Creates a new :class:`Group` with a function as callback.  This\nworks otherwise the same as :func:`command` just that the `cls`\nparameter is set to :class:`Group`.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses."
+    },
+    {
+      "name": "_param_memo",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "argument",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Attaches an argument to the command.  All positional arguments are\npassed as parameter declarations to :class:`Argument`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Argument` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default argument class, refer to :class:`Argument` and\n:class:`Parameter` for descriptions of parameters.\n\n:param cls: the argument class to instantiate.  This defaults to\n            :class:`Argument`.\n:param param_decls: Passed as positional arguments to the constructor of\n    ``cls``.\n:param attrs: Passed as keyword arguments to the constructor of ``cls``."
+    },
+    {
+      "name": "option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Attaches an option to the command.  All positional arguments are\npassed as parameter declarations to :class:`Option`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Option` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default option class, refer to :class:`Option` and\n:class:`Parameter` for descriptions of parameters.\n\n:param cls: the option class to instantiate.  This defaults to\n            :class:`Option`.\n:param param_decls: Passed as positional arguments to the constructor of\n    ``cls``.\n:param attrs: Passed as keyword arguments to the constructor of ``cls``."
+    },
+    {
+      "name": "confirmation_option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Add a ``--yes`` option which shows a prompt before continuing if\nnot passed. If the prompt is declined, the program will exit.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--yes\"``.\n:param kwargs: Extra arguments are passed to :func:`option`."
+    },
+    {
+      "name": "password_option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Add a ``--password`` option which prompts for a password, hiding\ninput and asking to enter the value again for confirmation.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--password\"``.\n:param kwargs: Extra arguments are passed to :func:`option`."
+    },
+    {
+      "name": "version_option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Add a ``--version`` option which immediately prints the version\nnumber and exits the program.\n\nIf ``version`` is not provided, Click will try to detect it using\n:func:`importlib.metadata.version` to get the version for the\n``package_name``.\n\nIf ``package_name`` is not provided, Click will try to detect it by\ninspecting the stack frames. If the detected (or given) name does\nnot match an installed distribution, Click resolves it as an import\n(top-level module) name via\n:func:`importlib.metadata.packages_distributions`, so e.g. ``PIL``\nresolves to the ``Pillow`` distribution.\n\n.. note::\n    The parameters and message variables accepted by this option are frozen: no new\n    slots will be added, to keep the common case simple and predictable. Extra\n    values have no single right format: a path can point to the entry point or to\n    the module, and a Python version can be the full string or only ``X.Y``. If you\n    need values it does not expose, such as a file path, the Python version, or git\n    metadata, use :func:`custom_version_option` to render the output yourself.\n\n:param version: The version number to show. If not provided, Click\n    will try to detect it.\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--version\"``.\n:param package_name: The package name to detect the version from. If\n    not provided, Click will try to detect it.\n:param prog_name: The name of the CLI to show in the message. If not\n    provided, it will be detected from the command.\n:param message: The message to show. The values ``%(prog)s``,\n    ``%(package)s``, and ``%(version)s`` are available. Defaults to\n    ``\"%(prog)s, version %(version)s\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.\n:raise RuntimeError: ``version`` could not be detected.\n\n.. versionchanged:: 8.0\n    Add the ``package_name`` parameter, and the ``%(package)s``\n    value for messages.\n\n.. versionchanged:: 8.0\n    Use :mod:`importlib.metadata` instead of ``pkg_resources``. The\n    version is detected based on the package name, not the entry\n    point name. The Python package name must match the installed\n    package name, or be passed with ``package_name=``.\n\n.. versionchanged:: 8.4.2\n    When ``package_name`` does not match an installed distribution,\n    Click now resolves it as an import (top-level module)."
+    },
+    {
+      "name": "custom_version_option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Add a ``--version`` option whose output is produced by ``callback``.\n\nThis is the customizable companion to :func:`version_option`. Where\n:func:`version_option` is intentionally limited to a fixed message and\na small set of values, this option calls ``callback`` to build the\nwhole string to print. Use it when you need values that\n:func:`version_option` does not expose, such as a file path, the\nPython version, or git metadata.\n\n:param callback: Called with the current :class:`Context` when the\n    option is invoked. Its return value is printed, then the program\n    exits.\n:param param_decls: One or more option names. Defaults to the single\n    value ``--version``.\n:param kwargs: Extra arguments are passed to :func:`option`.\n\n.. versionadded:: 8.5.0"
+    },
+    {
+      "name": "help_option",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Pre-configured ``--help`` option which immediately prints the help page\nand exits the program.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--help\"``.\n:param kwargs: Extra arguments are passed to :func:`option`."
+    },
+    {
+      "name": "new_func",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "new_func",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "decorator",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "callback",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "callback",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "show_version",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "show_help",
+      "module": "src\\click\\decorators.py",
+      "docstring": "Callback that print the help page on ``<stdout>`` and exits."
+    },
+    {
+      "name": "new_func",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "new_func",
+      "module": "src\\click\\decorators.py",
+      "docstring": ""
+    },
+    {
+      "name": "_join_param_hints",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "_format_possibilities",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__str__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "show",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "show",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__str__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "show",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_message",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\exceptions.py",
+      "docstring": ""
+    },
+    {
+      "name": "measure_table",
+      "module": "src\\click\\formatting.py",
+      "docstring": ""
+    },
+    {
+      "name": "iter_rows",
+      "module": "src\\click\\formatting.py",
+      "docstring": ""
+    },
+    {
+      "name": "wrap_text",
+      "module": "src\\click\\formatting.py",
+      "docstring": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` character (``\\x08``) to indicate that\nno rewrapping should happen in that block.\n\n:param text: the text that should be rewrapped.\n:param width: the maximum width for the text.\n:param initial_indent: the initial indent that should be placed on the\n                       first line as a string.\n:param subsequent_indent: the indent string that should be placed on\n                          each consecutive line.\n:param preserve_paragraphs: if this flag is set then the wrapping will\n                            intelligently handle paragraphs.\n\n.. versionchanged:: 8.4.0\n    Width is measured in visible characters. ANSI escape sequences in\n    ``text``, ``initial_indent``, or ``subsequent_indent`` no longer\n    count toward the width budget, so styled input wraps based on what\n    the user sees instead of raw byte length."
+    },
+    {
+      "name": "join_options",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Given a list of option strings this joins them in the most appropriate\nway and returns them in the form ``(formatted_string,\nany_prefix_is_slash)`` where the second item in the tuple is a flag that\nindicates if any of the option prefixes was a slash."
+    },
+    {
+      "name": "_flush_par",
+      "module": "src\\click\\formatting.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\formatting.py",
+      "docstring": ""
+    },
+    {
+      "name": "write",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes a unicode string into the internal buffer."
+    },
+    {
+      "name": "indent",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Increases the indentation."
+    },
+    {
+      "name": "dedent",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Decreases the indentation."
+    },
+    {
+      "name": "write_usage",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes a usage line into the buffer.\n\n:param prog: the program name.\n:param args: whitespace separated list of arguments.\n:param prefix: The prefix for the first line. Defaults to\n    ``\"Usage: \"``."
+    },
+    {
+      "name": "write_heading",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes a heading into the buffer."
+    },
+    {
+      "name": "write_paragraph",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes a paragraph into the buffer."
+    },
+    {
+      "name": "write_text",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes re-indented text into the buffer.  This rewraps and\npreserves paragraphs."
+    },
+    {
+      "name": "write_dl",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Writes a definition list into the buffer.  This is how options\nand commands are usually formatted.\n\n:param rows: a list of two item tuples for the terms and values.\n:param col_max: the maximum width of the first column.\n:param col_spacing: the number of spaces between the first and\n                    second column."
+    },
+    {
+      "name": "section",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Helpful context manager that writes a paragraph, a heading,\nand the indents.\n\n:param name: the section name that is written as heading."
+    },
+    {
+      "name": "indentation",
+      "module": "src\\click\\formatting.py",
+      "docstring": "A context manager that increases the indentation."
+    },
+    {
+      "name": "getvalue",
+      "module": "src\\click\\formatting.py",
+      "docstring": "Returns the buffer contents."
+    },
+    {
+      "name": "get_current_context",
+      "module": "src\\click\\globals.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_current_context",
+      "module": "src\\click\\globals.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_current_context",
+      "module": "src\\click\\globals.py",
+      "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`."
+    },
+    {
+      "name": "push_context",
+      "module": "src\\click\\globals.py",
+      "docstring": "Pushes a new context to the current stack."
+    },
+    {
+      "name": "pop_context",
+      "module": "src\\click\\globals.py",
+      "docstring": "Removes the top level from the stack."
+    },
+    {
+      "name": "resolve_color_default",
+      "module": "src\\click\\globals.py",
+      "docstring": "Internal helper to get the default value of the color flag.  If a\nvalue is passed it's returned unchanged, otherwise it's looked up from\nthe current context."
+    },
+    {
+      "name": "_unpack_args",
+      "module": "src\\click\\parser.py",
+      "docstring": "Given an iterable of arguments and an iterable of nargs specifications,\nit returns a tuple with all the unpacked arguments at the first index\nand all remaining arguments as the second.\n\nThe nargs specification is the number of arguments that should be consumed\nor `-1` to indicate that this position should eat up all the remainders.\n\nMissing items are filled with ``UNSET``."
+    },
+    {
+      "name": "_split_opt",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_normalize_opt",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_fetch",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "takes_value",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "process",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "process",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "add_option",
+      "module": "src\\click\\parser.py",
+      "docstring": "Adds a new option named `dest` to the parser.  The destination\nis not inferred (unlike with optparse) and needs to be explicitly\nprovided.  Action can be any of ``store``, ``store_const``,\n``append``, ``append_const`` or ``count``.\n\nThe `obj` can be used to identify the option in the order list\nthat is returned from the parser."
+    },
+    {
+      "name": "add_argument",
+      "module": "src\\click\\parser.py",
+      "docstring": "Adds a positional argument named `dest` to the parser.\n\nThe `obj` can be used to identify the option in the order list\nthat is returned from the parser."
+    },
+    {
+      "name": "parse_args",
+      "module": "src\\click\\parser.py",
+      "docstring": "Parses positional arguments and returns ``(values, args, order)``\nfor the parsed options and arguments as well as the leftover\narguments if there are any.  The order is a list of objects as they\nappear on the command line.  If arguments appear multiple times they\nwill be memorized multiple times as well."
+    },
+    {
+      "name": "_process_args_for_args",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_process_args_for_options",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_match_long_opt",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_match_short_opt",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_value_from_state",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "_process_opts",
+      "module": "src\\click\\parser.py",
+      "docstring": ""
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Perform shell completion for the given CLI program.\n\n:param cli: Command being called.\n:param ctx_args: Extra arguments to pass to\n    ``cli.make_context``.\n:param prog_name: Name of the executable in the shell.\n:param complete_var: Name of the environment variable that holds\n    the completion instruction.\n:param instruction: Value of ``complete_var`` with the completion\n    instruction and shell, in the form ``instruction_shell``.\n:return: Status code to exit with."
+    },
+    {
+      "name": "add_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Register a :class:`ShellComplete` subclass under the given name.\nThe name will be provided by the completion instruction environment\nvariable during completion.\n\n:param cls: The completion class that will handle completion for the\n    shell.\n:param name: Name to register the class under. Defaults to the\n    class's ``name`` attribute."
+    },
+    {
+      "name": "get_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_class",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Look up a registered :class:`ShellComplete` subclass by the name\nprovided by the completion instruction environment variable. If the\nname isn't registered, returns ``None``.\n\n:param shell: Name the class is registered under."
+    },
+    {
+      "name": "split_arg_string",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Split an argument string as with :func:`shlex.split`, but don't\nfail if the string is incomplete. Ignores a missing closing quote or\nincomplete escape sequence and uses the partial token as-is.\n\n.. code-block:: python\n\n    split_arg_string(\"example 'my file\")\n    [\"example\", \"my file\"]\n\n    split_arg_string(\"example my\\\")\n    [\"example\", \"my\"]\n\n:param string: String to split.\n\n.. versionchanged:: 8.2\n    Moved to ``shell_completion`` from ``parser``."
+    },
+    {
+      "name": "_is_incomplete_argument",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Determine if the given parameter is an argument that can still\naccept values.\n\n:param ctx: Invocation context for the command represented by the\n    parsed complete args.\n:param param: Argument object being checked."
+    },
+    {
+      "name": "_start_of_option",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Check if the value looks like the start of an option."
+    },
+    {
+      "name": "_is_incomplete_option",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Determine if the given parameter is an option that needs a value.\n\n:param args: List of complete args before the incomplete value.\n:param param: Option object being checked."
+    },
+    {
+      "name": "_resolve_context",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Produce the context hierarchy starting with the command and\ntraversing the complete arguments. This only follows the commands,\nit doesn't trigger input prompts or callbacks.\n\n:param cli: Command being called.\n:param prog_name: Name of the executable in the shell.\n:param args: List of complete args before the incomplete value."
+    },
+    {
+      "name": "_resolve_incomplete",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Find the Click object that will handle the completion of the\nincomplete value. Return the object and the incomplete value.\n\n:param ctx: Invocation context for the command represented by\n    the parsed complete args.\n:param args: List of complete args before the incomplete value.\n:param incomplete: Value being completed. May be empty."
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "func_name",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "The name of the shell function defined by the completion\nscript."
+    },
+    {
+      "name": "source_vars",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Vars for formatting :attr:`source_template`.\n\nBy default this provides ``complete_func``, ``complete_var``,\nand ``prog_name``."
+    },
+    {
+      "name": "source",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Produce the shell script that defines the completion\nfunction. By default this ``%``-style formats\n:attr:`source_template` with the dict returned by\n:meth:`source_vars`."
+    },
+    {
+      "name": "get_completion_args",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Use the env vars defined by the shell script to return a\ntuple of ``args, incomplete``. This must be implemented by\nsubclasses."
+    },
+    {
+      "name": "get_completions",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Determine the context and last complete command or parameter\nfrom the complete args. Call that object's ``shell_complete``\nmethod to get the completions for the incomplete value.\n\n:param args: List of complete args before the incomplete value.\n:param incomplete: Value being completed. May be empty."
+    },
+    {
+      "name": "format_completion",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Format a completion item into the form recognized by the\nshell script. This must be implemented by subclasses.\n\n:param item: Completion item to format."
+    },
+    {
+      "name": "complete",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": "Produce the completion data to send back to the shell.\n\nBy default this calls :meth:`get_completion_args`, gets the\ncompletions, then calls :meth:`format_completion` for each\ncompletion."
+    },
+    {
+      "name": "_check_version",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "source",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_args",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_completion",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_args",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_completion",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_completion_args",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_completion",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ".. versionchanged:: 8.4.2\n    Escape newlines and replace tabs with spaces in the help text to\n    fix completion errors with multi-line help strings."
+    },
+    {
+      "name": "get_completion_args",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_completion",
+      "module": "src\\click\\shell_completion.py",
+      "docstring": ""
+    },
+    {
+      "name": "_mask_hidden_input",
+      "module": "src\\click\\termui.py",
+      "docstring": "Replace occurrences of ``value`` in ``message`` with a fixed mask.\n\nBoth ``repr(value)`` (the form built-in :class:`ParamType` errors use\nvia ``{value!r}``) and the raw value are masked. The raw-value pass\nuses word-boundary lookarounds so a substring like ``\"1\"`` does not\nmatch inside ``\"10\"``, and ``\"ent\"`` does not match inside\n``\"Authentication\"``. The empty string is skipped to avoid matching\nat every boundary."
+    },
+    {
+      "name": "hidden_prompt_func",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "_readline_prompt",
+      "module": "src\\click\\termui.py",
+      "docstring": "Call a prompt function, passing the full prompt so readline can\nhandle line editing and cursor positioning correctly.\n\nThe prompt is handed to *func* (such as :func:`input`) rather than\nwritten through :func:`echo`, so it has to strip ANSI color and style\ncodes itself when the destination stream does not support them. Without\nthis the prompt would keep codes that :func:`echo` removes from the\nrest of the output."
+    },
+    {
+      "name": "_build_prompt",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "_format_default",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "prompt",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "prompt",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "prompt",
+      "module": "src\\click\\termui.py",
+      "docstring": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the text to show for the prompt.\n:param default: the default value to use if no input happens.  If this\n                is not given it will prompt until it's aborted.\n:param hide_input: if this is set to true then the input value will\n                   be hidden.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value. Can be set to a string instead of ``True`` to customize\n    the message.\n:param type: the type to use to check the value against.\n:param value_proc: if this parameter is provided it's a function that\n                   is invoked instead of the type conversion to\n                   convert a value.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n                     If this value is a string, it shows that string\n                     in parentheses instead of the actual value.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n:param show_choices: Show or hide choices if the passed type is a Choice.\n                     For example if type is a Choice of either day or week,\n                     show_choices is true and text is \"Group by\" then the\n                     prompt will be \"Group by (day, week): \".\n\n.. versionchanged:: 8.5.0\n    Generically typed: the return type is narrowed by ``type``,\n    ``value_proc``, or ``default`` instead of being ``Any``. Runtime\n    behavior is unchanged.\n\n.. versionchanged:: 8.3.3\n    ``show_default`` can be a string to show a custom value instead\n    of the actual default, matching the help text behavior.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionadded:: 8.0\n    ``confirmation_prompt`` can be a custom string.\n\n.. versionadded:: 7.0\n    Added the ``show_choices`` parameter.\n\n.. versionadded:: 6.0\n    Added unicode support for cmd.exe on Windows.\n\n.. versionadded:: 4.0\n    Added the `err` parameter."
+    },
+    {
+      "name": "confirm",
+      "module": "src\\click\\termui.py",
+      "docstring": "Prompts for confirmation (yes/no question).\n\nIf the user aborts the input by sending a interrupt signal this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the question to ask.\n:param default: The default value to use when no input is given. If\n    ``None``, repeat until input is given.\n:param abort: if this is set to `True` a negative answer aborts the\n              exception by raising :exc:`Abort`.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionchanged:: 8.0\n    Repeat until input is given if ``default`` is ``None``.\n\n.. versionadded:: 4.0\n    Added the ``err`` parameter."
+    },
+    {
+      "name": "get_pager_file",
+      "module": "src\\click\\termui.py",
+      "docstring": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection."
+    },
+    {
+      "name": "echo_via_pager",
+      "module": "src\\click\\termui.py",
+      "docstring": "This function takes a text and shows it via an environment specific\npager on stdout.\n\n.. versionchanged:: 3.0\n   Added the `color` flag.\n\n:param text_or_generator: the text to page, or alternatively, a\n                          generator emitting the text to page.\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection."
+    },
+    {
+      "name": "progressbar",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "progressbar",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "progressbar",
+      "module": "src\\click\\termui.py",
+      "docstring": "This function creates an iterable context manager that can be used\nto iterate over something while showing a progress bar.  It will\neither iterate over the `iterable` or `length` items (that are counted\nup).  While iteration happens, this function will print a rendered\nprogress bar to the given `file` (defaults to stdout) and will attempt\nto calculate remaining time and more.  By default, this progress bar\nwill not be rendered if the file is not a terminal.\n\nThe context manager creates the progress bar.  When the context\nmanager is entered the progress bar is already created.  With every\niteration over the progress bar, the iterable passed to the bar is\nadvanced and the bar is updated.  When the context manager exits,\na newline is printed and the progress bar is finalized on screen.\n\nNote: The progress bar is currently designed for use cases where the\ntotal progress can be expected to take at least several seconds.\nBecause of this, the ProgressBar class object won't display\nprogress that is considered too fast, and progress where the time\nbetween steps is less than a second.\n\nNo printing must happen or the progress bar will be unintentionally\ndestroyed.\n\nExample usage::\n\n    with progressbar(items) as bar:\n        for item in bar:\n            do_something_with(item)\n\nAlternatively, if no iterable is specified, one can manually update the\nprogress bar through the `update()` method instead of directly\niterating over the progress bar.  The update method accepts the number\nof steps to increment the bar with::\n\n    with progressbar(length=chunks.total_bytes) as bar:\n        for chunk in chunks:\n            process_chunk(chunk)\n            bar.update(chunks.bytes)\n\nThe ``update()`` method also takes an optional value specifying the\n``current_item`` at the new position. This is useful when used\ntogether with ``item_show_func`` to customize the output for each\nmanual step::\n\n    with click.progressbar(\n        length=total_size,\n        label='Unzipping archive',\n        item_show_func=lambda a: a.filename\n    ) as bar:\n        for archive in zip_file:\n            archive.extract()\n            bar.update(archive.size, archive)\n\n:param iterable: an iterable to iterate over.  If not provided the length\n                 is required.\n:param length: the number of items to iterate over.  By default the\n               progressbar will attempt to ask the iterator about its\n               length, which might or might not work.  If an iterable is\n               also provided this parameter can be used to override the\n               length.  If an iterable is not provided the progress bar\n               will iterate over a range of that length.\n:param label: the label to show next to the progress bar.\n:param hidden: hide the progressbar. Defaults to ``False``. When no tty is\n    detected, it will only print the progressbar label. Setting this to\n    ``False`` also disables that.\n:param show_eta: enables or disables the estimated time display.  This is\n                 automatically disabled if the length cannot be\n                 determined.\n:param show_percent: enables or disables the percentage display.  The\n                     default is `True` if the iterable has a length or\n                     `False` if not.\n:param show_pos: enables or disables the absolute position display.  The\n                 default is `False`.\n:param item_show_func: A function called with the current item which\n    can return a string to show next to the progress bar. If the\n    function returns ``None`` nothing is shown. The current item can\n    be ``None``, such as when entering and exiting the bar.\n:param fill_char: the character to use to show the filled part of the\n                  progress bar.\n:param empty_char: the character to use to show the non-filled part of\n                   the progress bar.\n:param bar_template: the format string to use as template for the bar.\n                     The parameters in it are ``label`` for the label,\n                     ``bar`` for the progress bar and ``info`` for the\n                     info section.\n:param info_sep: the separator between multiple info items (eta etc.)\n:param width: the width of the progress bar in characters, 0 means full\n              terminal width\n:param file: The file to write to. If this is not a terminal then\n    only the label is printed.\n:param color: controls if the terminal supports ANSI colors or not.  The\n              default is autodetection.  This is only needed if ANSI\n              codes are included anywhere in the progress bar output\n              which is not the case by default.\n:param update_min_steps: Render only when this many updates have\n    completed. This allows tuning for very fast iterators.\n\n.. versionadded:: 8.2\n    The ``hidden`` argument.\n\n.. versionchanged:: 8.0\n    Output is shown even if execution time is less than 0.5 seconds.\n\n.. versionchanged:: 8.0\n    ``item_show_func`` shows the current item, not the previous one.\n\n.. versionchanged:: 8.0\n    Labels are echoed if the output is not a TTY. Reverts a change\n    in 7.0 that removed all output.\n\n.. versionadded:: 8.0\n   The ``update_min_steps`` parameter.\n\n.. versionadded:: 4.0\n    The ``color`` parameter and ``update`` method.\n\n.. versionadded:: 2.0"
+    },
+    {
+      "name": "clear",
+      "module": "src\\click\\termui.py",
+      "docstring": "Clears the terminal screen.  This will have the effect of clearing\nthe whole visible space of the terminal and moving the cursor to the\ntop left.  This does not do anything if not connected to a terminal.\n\n.. versionadded:: 2.0"
+    },
+    {
+      "name": "_interpret_color",
+      "module": "src\\click\\termui.py",
+      "docstring": "Interprets a color value and returns the corresponding ANSI code."
+    },
+    {
+      "name": "style",
+      "module": "src\\click\\termui.py",
+      "docstring": "Styles a text with ANSI styles and returns the new string.  By\ndefault the styling is self contained which means that at the end\nof the string a reset code is issued.  This can be prevented by\npassing ``reset=False``.\n\nExamples::\n\n    click.echo(click.style('Hello World!', fg='green'))\n    click.echo(click.style('ATTENTION!', blink=True))\n    click.echo(click.style('Some things', reverse=True, fg='cyan'))\n    click.echo(click.style('More colors', fg=(255, 12, 128), bg=117))\n\nSupported color names:\n\n* ``black`` (might be a gray)\n* ``red``\n* ``green``\n* ``yellow`` (might be an orange)\n* ``blue``\n* ``magenta``\n* ``cyan``\n* ``white`` (might be light gray)\n* ``bright_black``\n* ``bright_red``\n* ``bright_green``\n* ``bright_yellow``\n* ``bright_blue``\n* ``bright_magenta``\n* ``bright_cyan``\n* ``bright_white``\n* ``reset`` (reset the color code only)\n\nIf the terminal supports it, color may also be specified as:\n\n-   An integer in the interval [0, 255]. The terminal must support\n    8-bit/256-color mode.\n-   An RGB tuple of three integers in [0, 255]. The terminal must\n    support 24-bit/true-color mode.\n\nSee https://en.wikipedia.org/wiki/ANSI_color and\nhttps://gist.github.com/XVilka/8346728 for more information.\n\n:param text: the string to style with ansi codes.\n:param fg: if provided this will become the foreground color.\n:param bg: if provided this will become the background color.\n:param bold: if provided this will enable or disable bold mode.\n:param dim: if provided this will enable or disable dim mode.  This is\n            badly supported.\n:param underline: if provided this will enable or disable underline.\n:param overline: if provided this will enable or disable overline.\n:param italic: if provided this will enable or disable italic.\n:param blink: if provided this will enable or disable blinking.\n:param reverse: if provided this will enable or disable inverse\n                rendering (foreground becomes background and the\n                other way round).\n:param strikethrough: if provided this will enable or disable\n    striking through text.\n:param reset: by default a reset-all code is added at the end of the\n              string which means that styles do not carry over.  This\n              can be disabled to compose styles.\n\n.. versionchanged:: 8.5.0\n    All invalid color values raise :exc:`ValueError`. 256-color index\n    ``0`` is no longer ignored.\n\n.. versionchanged:: 8.0\n    A non-string ``message`` is converted to a string.\n\n.. versionchanged:: 8.0\n   Added support for 256 and RGB color codes.\n\n.. versionchanged:: 8.0\n    Added the ``strikethrough``, ``italic``, and ``overline``\n    parameters.\n\n.. versionchanged:: 7.0\n    Added support for bright colors.\n\n.. versionadded:: 2.0"
+    },
+    {
+      "name": "unstyle",
+      "module": "src\\click\\termui.py",
+      "docstring": "Removes ANSI styling information from a string.  Usually it's not\nnecessary to use this function as Click's echo function will\nautomatically remove styling if necessary.\n\n.. versionadded:: 2.0\n\n:param text: the text to remove style information from."
+    },
+    {
+      "name": "secho",
+      "module": "src\\click\\termui.py",
+      "docstring": "This function combines :func:`echo` and :func:`style` into one\ncall.  As such the following two calls are the same::\n\n    click.secho('Hello World!', fg='green')\n    click.echo(click.style('Hello World!', fg='green'))\n\nAll keyword arguments are forwarded to the underlying functions\ndepending on which one they go with.\n\nNon-string types will be converted to :class:`str`. However,\n:class:`bytes` are passed directly to :meth:`echo` without applying\nstyle. If you want to style bytes that represent text, call\n:meth:`bytes.decode` first.\n\n.. versionchanged:: 8.0\n    A non-string ``message`` is converted to a string. Bytes are\n    passed through without style applied.\n\n.. versionadded:: 2.0"
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\termui.py",
+      "docstring": "Edits the given text in the defined editor.  If an editor is given\n(should be the full path to the executable but the regular operating\nsystem search path is used for finding the executable) it overrides\nthe detected editor.  Optionally, some environment variables can be\nused.  If the editor is closed without changes, `None` is returned.  In\ncase a file is edited directly the return value is always `None` and\n`require_save` and `extension` are ignored.\n\nIf the editor cannot be opened a :exc:`UsageError` is raised.\n\nNote for Windows: to simplify cross-platform usage, the newlines are\nautomatically converted from POSIX to Windows and vice versa.  As such,\nthe message here will have ``\\n`` as newline markers.\n\n.. warning::\n\n    The contract of this utility is that the editor command blocks until\n    the editing session is over: Click waits for it to exit before\n    reading the file back and cleaning it up. Editors whose command\n    launches the real editor in the background and exits immediately\n    break that contract. Click then returns before editing begins and\n    removes the temporary file while the editor still has it open. See\n    :ref:`edit-wait` to make such editors wait.\n\n:param text: the text to edit.\n:param editor: optionally the editor to use.  Defaults to automatic\n               detection.\n:param env: environment variables to forward to the editor.\n:param require_save: if this is true, then not saving in the editor\n                     will make the return value become `None`.\n:param extension: the extension to tell the editor about.  This defaults\n                  to `.txt` but changing this might change syntax\n                  highlighting.\n:param filename: if provided it will edit this file instead of the\n                 provided text contents.  It will not use a temporary\n                 file as an indirection in that case. It accepts a path\n                 or any iterable of paths. If the editor supports\n                 editing multiple files at once, a sequence of files may\n                 be passed as well. Invoke `click.file` once per file\n                 instead if multiple files cannot be managed at once or\n                 editing the files serially is desired.\n\n.. versionchanged:: 8.2.0\n    ``filename`` now accepts any ``Iterable[str]`` in addition to a ``str``\n    if the ``editor`` supports editing multiple files at once.\n\n.. versionchanged:: 8.5.0\n    ``filename`` accepts ``os.PathLike`` values in addition to strings."
+    },
+    {
+      "name": "launch",
+      "module": "src\\click\\termui.py",
+      "docstring": "This function launches the given URL (or filename) in the default\nviewer application for this file type.  If this is an executable, it\nmight launch the executable in a new session.  The return value is\nthe exit code of the launched application.  Usually, ``0`` indicates\nsuccess.\n\nExamples::\n\n    click.launch('https://click.palletsprojects.com/')\n    click.launch('/my/downloaded/file', locate=True)\n\n.. versionadded:: 2.0\n\n:param url: URL or filename of the thing to launch.\n:param wait: Wait for the program to exit before returning. This\n    only works if the launched program blocks. In particular,\n    ``xdg-open`` on Linux does not block.\n:param locate: if this is set to `True` then instead of launching the\n               application associated with the URL it will attempt to\n               launch a file manager with the file located.  This\n               might have weird effects if the URL does not point to\n               the filesystem."
+    },
+    {
+      "name": "getchar",
+      "module": "src\\click\\termui.py",
+      "docstring": "Fetches a single character from the terminal and returns it.  This\nwill always return a unicode character and under certain rare\ncircumstances this might return more than one character.  The\nsituations which more than one character is returned is when for\nwhatever reason multiple characters end up in the terminal buffer or\nstandard input was not actually a terminal.\n\nNote that this will always read from the terminal, even if something\nis piped into the standard input.\n\nNote for Windows: in rare cases when typing non-ASCII characters, this\nfunction might wait for a second character and then return both at once.\nThis is because certain Unicode characters look like special-key markers.\n\n.. versionadded:: 2.0\n\n:param echo: if set to `True`, the character read will also show up on\n             the terminal.  The default is to not show it."
+    },
+    {
+      "name": "raw_terminal",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "pause",
+      "module": "src\\click\\termui.py",
+      "docstring": "This command stops execution and waits for the user to press any\nkey to continue.  This is similar to the Windows batch \"pause\"\ncommand.  If the program is not run through a terminal, this command\nwill instead do nothing.\n\n.. versionadded:: 2.0\n\n.. versionadded:: 4.0\n   Added the `err` parameter.\n\n:param info: The message to print before pausing. Defaults to\n    ``\"Press any key to continue...\"``.\n:param err: if set to message goes to ``stderr`` instead of\n            ``stdout``, the same as with echo."
+    },
+    {
+      "name": "prompt_func",
+      "module": "src\\click\\termui.py",
+      "docstring": ""
+    },
+    {
+      "name": "_pause_echo",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "make_input_stream",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "_echo",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "read",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "read1",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "readline",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "readlines",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__iter__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "start",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "stop",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "flush",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "write",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "close",
+      "module": "src\\click\\testing.py",
+      "docstring": "The buffer this object contains belongs to some other object,\nso prevent the default ``__del__`` implementation from closing\nthat buffer.\n\n.. versionadded:: 8.3.2"
+    },
+    {
+      "name": "fileno",
+      "module": "src\\click\\testing.py",
+      "docstring": "Return the file descriptor of the saved original stream when\n``CliRunner`` runs in ``fd`` mode. Otherwise delegate to\n:class:`~io.TextIOWrapper`, which raises\n:exc:`io.UnsupportedOperation` for a ``BytesIO``-backed buffer."
+    },
+    {
+      "name": "name",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "mode",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "output",
+      "module": "src\\click\\testing.py",
+      "docstring": "The terminal output as unicode string, as the user would see it.\n\n.. versionchanged:: 8.2\n    No longer a proxy for ``self.stdout``. Now has its own independent stream\n    that is mixing `<stdout>` and `<stderr>`, in the order they were written."
+    },
+    {
+      "name": "stdout",
+      "module": "src\\click\\testing.py",
+      "docstring": "The standard output as unicode string."
+    },
+    {
+      "name": "stderr",
+      "module": "src\\click\\testing.py",
+      "docstring": "The standard error as unicode string.\n\n.. versionchanged:: 8.2\n    No longer raise an exception, always returns the `<stderr>` string."
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_default_prog_name",
+      "module": "src\\click\\testing.py",
+      "docstring": "Given a command object it will return the default program name\nfor it.  The default is the `name` attribute or ``\"root\"`` if not\nset."
+    },
+    {
+      "name": "make_env",
+      "module": "src\\click\\testing.py",
+      "docstring": "Returns the environment overrides for invoking a script."
+    },
+    {
+      "name": "isolation",
+      "module": "src\\click\\testing.py",
+      "docstring": "A context manager that sets up the isolation for invoking of a\ncommand line tool.  This sets up `<stdin>` with the given input data\nand `os.environ` with the overrides from the given dictionary.\nThis also rebinds some internals in Click to be mocked (like the\nprompt functionality).\n\nThis is automatically done in the :meth:`invoke` method.\n\n:param input: the input stream to put into `sys.stdin`.\n:param env: the environment overrides as dictionary.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n\n.. versionadded:: 8.2\n    An additional output stream is returned, which is a mix of\n    `<stdout>` and `<stderr>` streams.\n\n.. versionchanged:: 8.2\n    Always returns the `<stderr>` stream.\n\n.. versionchanged:: 8.0\n    `<stderr>` is opened with ``errors=\"backslashreplace\"``\n    instead of the default ``\"strict\"``.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter."
+    },
+    {
+      "name": "invoke",
+      "module": "src\\click\\testing.py",
+      "docstring": "Invokes a command in an isolated environment.  The arguments are\nforwarded directly to the command line script, the `extra` keyword\narguments are passed to the :meth:`~clickpkg.Command.main` function of\nthe command.\n\nThis returns a :class:`Result` object.\n\n:param cli: the command to invoke\n:param args: the arguments to invoke. It may be given as an iterable\n             or a string. When given as string it will be interpreted\n             as a Unix shell command. More details at\n             :func:`shlex.split`.\n:param input: the input data for `sys.stdin`.\n:param env: the environment overrides.\n:param catch_exceptions: Whether to catch any other exceptions than\n                         ``SystemExit``. If :data:`None`, the value\n                         from :class:`CliRunner` is used.\n:param extra: the keyword arguments to pass to :meth:`main`.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n\n.. versionadded:: 8.2\n    The result object has the ``output_bytes`` attribute with\n    the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would\n    see it in its terminal.\n\n.. versionchanged:: 8.2\n    The result object always returns the ``stderr_bytes`` stream.\n\n.. versionchanged:: 8.0\n    The result object has the ``return_value`` attribute with\n    the value returned from the invoked command.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionchanged:: 3.0\n    Added the ``catch_exceptions`` parameter.\n\n.. versionchanged:: 3.0\n    The result object has the ``exc_info`` attribute with the\n    traceback if available."
+    },
+    {
+      "name": "isolated_filesystem",
+      "module": "src\\click\\testing.py",
+      "docstring": "A context manager that creates a temporary directory and\nchanges the current working directory to it. This isolates tests\nthat affect the contents of the CWD to prevent them from\ninterfering with each other.\n\n.. warning::\n    This helper predates Python 3 and modern pytest, and is not thread-safe: it\n    relies on :func:`os.chdir`, which mutates process-global state, and\n    :meth:`invoke` swaps the process-global standard streams too. Parallelize\n    tests with processes (``pytest-xdist``), not threads. Locking the runner was\n    declined: a lock leaves the global-state mutation in place, and serializing\n    thread-unsafe tests is the job of the test framework. A ``set_filesystem()``\n    API was declined as unneeded: pytest's ``tmp_path`` and\n    ``monkeypatch.chdir()`` cover that case.\n\n:param temp_dir: Create the temporary directory under this\n    directory. If given, the created directory is not removed\n    when exiting.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0. Use\n    :class:`tempfile.TemporaryDirectory` or pytest's\n    ``tmp_path`` fixture with absolute paths instead.\n\n.. versionchanged:: 8.0\n    Added the ``temp_dir`` parameter."
+    },
+    {
+      "name": "visible_input",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "hidden_input",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "_getchar",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "should_strip_ansi",
+      "module": "src\\click\\testing.py",
+      "docstring": ""
+    },
+    {
+      "name": "_patched_pdb_init",
+      "module": "src\\click\\testing.py",
+      "docstring": "Default ``pdb.Pdb`` to real terminal streams during\n``CliRunner`` isolation.\n\nWithout this patch, ``pdb.Pdb.__init__`` inherits from\n``cmd.Cmd`` which falls back to ``sys.stdin``/``sys.stdout``\nwhen no explicit streams are provided. During isolation\nthose are ``BytesIO``-backed wrappers, so the debugger\nreads from an empty buffer and writes to captured output,\nmaking interactive debugging impossible.\n\nBy defaulting to ``sys.__stdin__``/``sys.__stdout__`` (the\noriginal terminal streams Python preserves regardless of\nredirection), debuggers can interact with the user while\n``click.echo`` output is still captured normally.\n\nThis covers ``pdb.set_trace()``, ``breakpoint()``,\n``pdb.post_mortem()``, and debuggers that subclass\n``pdb.Pdb`` (ipdb, pdbpp). Explicit ``stdin``/``stdout``\narguments are honored and not overridden. Debuggers that\ndo not subclass ``pdb.Pdb`` (pudb, debugpy) are not\ncovered."
+    },
+    {
+      "name": "_is_file_like",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_guess_type",
+      "module": "src\\click\\types.py",
+      "docstring": "Infer a type from *ty* or *default*.\n\nReturns *ty* unchanged when it is not ``None``.  Otherwise inspects\n*default* to produce a ``type``, a ``tuple`` of types (for tuple\ndefaults), or ``None``."
+    },
+    {
+      "name": "convert_type",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert_type",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert_type",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert_type",
+      "module": "src\\click\\types.py",
+      "docstring": "Find the most appropriate :class:`ParamType` for the given Python\ntype. If the type isn't provided, it can be inferred from a default\nvalue."
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": "Gather information that could be useful for a tool generating\nuser-facing documentation.\n\nUse :meth:`click.Context.to_info_dict` to traverse the entire\nCLI structure.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__call__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__call__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__call__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_metavar",
+      "module": "src\\click\\types.py",
+      "docstring": "Returns the metavar default for this param if it provides one."
+    },
+    {
+      "name": "get_missing_message",
+      "module": "src\\click\\types.py",
+      "docstring": "Optionally might return extra information about a missing\nparameter.\n\n.. versionadded:: 2.0"
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": "Convert the value to the correct type. This is not called if\nthe value is ``None`` (the missing value).\n\nThis must accept string values from the command line, as well as\nvalues that are already the correct type. It may also convert\nother compatible types.\n\nThe ``param`` and ``ctx`` arguments may be ``None`` in certain\nsituations, such as when converting prompt input.\n\nIf the value cannot be converted, call :meth:`fail` with a\ndescriptive message.\n\n:param value: The value to convert.\n:param param: The parameter that is using this type to convert\n    its value. May be ``None``.\n:param ctx: The current context that arrived at this value. May\n    be ``None``."
+    },
+    {
+      "name": "split_envvar_value",
+      "module": "src\\click\\types.py",
+      "docstring": "Given a value from an environment variable this splits it up\ninto small chunks depending on the defined envvar list splitter.\n\nIf the splitter is set to `None`, which means that whitespace splits,\nthen leading and trailing whitespace is ignored.  Otherwise, leading\nand trailing splitters usually lead to empty items being included."
+    },
+    {
+      "name": "fail",
+      "module": "src\\click\\types.py",
+      "docstring": "Helper method to fail with an invalid value message."
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\types.py",
+      "docstring": "Return a list of\n:class:`~click.shell_completion.CompletionItem` objects for the\nincomplete value. Most types do not provide completions, but\nsome do, and this allows custom types to provide custom\ncompletions as well.\n\n:param ctx: Invocation context for this command.\n:param param: The parameter that is requesting completion.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "arity",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_normalized_mapping",
+      "module": "src\\click\\types.py",
+      "docstring": "Returns mapping where keys are the original choices and the values are\nthe normalized values that are accepted via the command line.\n\nThis is a simple wrapper around :meth:`normalize_choice`, use that\ninstead which is supported."
+    },
+    {
+      "name": "normalize_choice",
+      "module": "src\\click\\types.py",
+      "docstring": "Normalize a choice value, used to map a passed string to a choice.\nEach choice must have a unique normalized value.\n\nBy default uses :meth:`Context.token_normalize_func` and if not case\nsensitive, convert it to a casefolded value.\n\n.. versionadded:: 8.2.0"
+    },
+    {
+      "name": "get_metavar",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_missing_message",
+      "module": "src\\click\\types.py",
+      "docstring": "Message shown when no choice is passed.\n\n.. versionchanged:: 8.2.0 Added ``ctx`` argument."
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": "For a given value from the parser, normalize it and find its\nmatching normalized value in the list of choices. Then return the\nmatched \"original\" choice."
+    },
+    {
+      "name": "get_invalid_choice_message",
+      "module": "src\\click\\types.py",
+      "docstring": "Get the error message when the given choice is invalid.\n\n:param value: The invalid value.\n\n.. versionadded:: 8.2"
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\types.py",
+      "docstring": "Complete choices that start with the incomplete value.\n\n:param ctx: Invocation context for this command.\n:param param: The parameter that is requesting completion.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_metavar",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_try_to_convert_date",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_clamp",
+      "module": "src\\click\\types.py",
+      "docstring": "Find the valid value to clamp to bound in the given\ndirection.\n\n:param bound: The boundary value.\n:param dir: 1 or -1 indicating the direction to move.\n:param open: If true, the range does not include the bound."
+    },
+    {
+      "name": "_describe_range",
+      "module": "src\\click\\types.py",
+      "docstring": "Describe the range for use in help text."
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_clamp",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_clamp",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "str_to_bool",
+      "module": "src\\click\\types.py",
+      "docstring": "Convert a string to a boolean value.\n\nIf the value is already a boolean, it is returned as-is. If the value is a\nstring, it is stripped of whitespaces and lower-cased, then checked against\nthe known boolean states pre-defined in the `BoolParamType.bool_states` mapping\nabove.\n\nReturns `None` if the value does not match any known boolean state."
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "resolve_lazy_flag",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\types.py",
+      "docstring": "Return a special completion marker that tells the completion\nsystem to use the shell to provide file path completions.\n\n:param ctx: Invocation context for this command.\n:param param: The parameter that is requesting completion.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "coerce_path_result",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "shell_complete",
+      "module": "src\\click\\types.py",
+      "docstring": "Return a special completion marker that tells the completion\nsystem to use the shell to provide path completions for only\ndirectories or any paths.\n\n:param ctx: Invocation context for this command.\n:param param: The parameter that is requesting completion.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0"
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "to_info_dict",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "name",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "arity",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "convert",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "__class_getitem__",
+      "module": "src\\click\\types.py",
+      "docstring": ""
+    },
+    {
+      "name": "_posixify",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "_safecall",
+      "module": "src\\click\\utils.py",
+      "docstring": "Wraps a function so that it swallows exceptions.\n\n:meta private:"
+    },
+    {
+      "name": "make_str",
+      "module": "src\\click\\utils.py",
+      "docstring": "Converts a value into a valid string."
+    },
+    {
+      "name": "_make_default_short_help",
+      "module": "src\\click\\utils.py",
+      "docstring": "Returns a condensed version of help string.\n\n:meta private:"
+    },
+    {
+      "name": "echo",
+      "module": "src\\click\\utils.py",
+      "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed."
+    },
+    {
+      "name": "_get_binary_stream",
+      "module": "src\\click\\utils.py",
+      "docstring": "Returns a system stream for byte processing.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0.\n\n:param name: the name of the stream to open.  Valid names are ``'stdin'``,\n             ``'stdout'`` and ``'stderr'``\n\n:meta private:"
+    },
+    {
+      "name": "_get_text_stream",
+      "module": "src\\click\\utils.py",
+      "docstring": "Returns a system stream for text processing.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0.\n\nThis usually returns a wrapped stream around a binary stream returned from\n:func:`get_binary_stream` but it also can take shortcuts for already\ncorrectly configured streams.\n\n\n:param name: the name of the stream to open.  Valid names are ``'stdin'``,\n             ``'stdout'`` and ``'stderr'``\n:param encoding: overrides the detected default encoding.\n:param errors: overrides the default error mode.\n:meta private:"
+    },
+    {
+      "name": "open_file",
+      "module": "src\\click\\utils.py",
+      "docstring": "Open a file, with extra behavior to handle ``'-'`` to indicate\na standard stream, lazy open on write, and atomic write. Similar to\nthe behavior of the :class:`~click.File` param type.\n\nIf ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is\nwrapped so that using it in a context manager will not close it.\nThis makes it possible to use the function without accidentally\nclosing a standard stream:\n\n.. code-block:: python\n\n    with open_file(filename) as f:\n        ...\n\n:param filename: The name or Path of the file to open, or ``'-'`` for\n    ``stdin``/``stdout``.\n:param mode: The mode in which to open the file.\n:param encoding: The encoding to decode or encode a file opened in\n    text mode.\n:param errors: The error handling mode.\n:param lazy: Wait to open the file until it is accessed. For read\n    mode, the file is temporarily opened to raise access errors\n    early, then closed until it is read again.\n:param atomic: Write to a temporary file and replace the given file\n    on close.\n\n.. versionadded:: 3.0"
+    },
+    {
+      "name": "format_filename",
+      "module": "src\\click\\utils.py",
+      "docstring": "Format a filename as a string for display. Ensures the filename can be\ndisplayed by replacing any invalid bytes or surrogate escapes in the name\nwith the replacement character ``\ufffd``.\n\nInvalid bytes or surrogate escapes will raise an error when written to a\nstream with ``errors=\"strict\"``. This will typically happen with ``stdout``\nwhen the locale is something like ``en_GB.UTF-8``.\n\nMany scenarios *are* safe to write surrogates though, due to PEP 538 and\nPEP 540, including:\n\n-   Writing to ``stderr``, which uses ``errors=\"backslashreplace\"``.\n-   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens\n    stdout and stderr with ``errors=\"surrogateescape\"``.\n-   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.\n-   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.\n    Python opens stdout and stderr with ``errors=\"surrogateescape\"``.\n\n:param filename: formats a filename for UI display.  This will also convert\n                 the filename into unicode without failing.\n:param shorten: this optionally shortens the filename to strip of the\n                path that leads up to it."
+    },
+    {
+      "name": "get_app_dir",
+      "module": "src\\click\\utils.py",
+      "docstring": "Returns the config folder for the application.  The default behavior\nis to return whatever is most appropriate for the operating system.\n\nTo give you an idea, for an app called ``\"Foo Bar\"``, something like\nthe following folders could be returned:\n\nMac OS X:\n  ``~/Library/Application Support/Foo Bar``\nMac OS X (POSIX):\n  ``~/.foo-bar``\nUnix:\n  ``~/.config/foo-bar``\nUnix (POSIX):\n  ``~/.foo-bar``\nWindows (roaming):\n  ``C:\\Users\\<user>\\AppData\\Roaming\\Foo Bar``\nWindows (not roaming):\n  ``C:\\Users\\<user>\\AppData\\Local\\Foo Bar``\n\n.. versionadded:: 2.0\n\n:param app_name: the application name.  This should be properly capitalized\n                 and can contain whitespace.\n:param roaming: controls if the folder should be roaming or not on Windows.\n                Has no effect otherwise.\n:param force_posix: if this is set to `True` then on any POSIX system the\n                    folder will be stored in the home folder with a leading\n                    dot instead of the XDG config home or darwin's\n                    application support folder."
+    },
+    {
+      "name": "_detect_program_name",
+      "module": "src\\click\\utils.py",
+      "docstring": "Determine the command used to run the program, for use in help\ntext. If a file or entry point was executed, the file name is\nreturned. If ``python -m`` was used to execute a module or package,\n``python -m name`` is returned.\n\nThis doesn't try to be too precise, the goal is to give a concise\nname for help text. Files are only shown as their name without the\npath. ``python`` is only shown for modules, and the full path to\n``sys.executable`` is not shown.\n\n:param path: The Python file being executed. Python puts this in\n    ``sys.argv[0]``, which is used by default.\n:param _main: The ``__main__`` module. This should only be passed\n    during internal testing.\n\n.. versionadded:: 8.0\n    Based on command args detection in the Werkzeug reloader.\n\n:meta private:"
+    },
+    {
+      "name": "_expand_args",
+      "module": "src\\click\\utils.py",
+      "docstring": "Simulate Unix shell expansion with Python functions.\n\nSee :func:`glob.glob`, :func:`os.path.expanduser`, and\n:func:`os.path.expandvars`.\n\nThis is intended for use on Windows, where the shell does not do any\nexpansion. It may not exactly match what a Unix shell would do.\n\n:param args: List of command line arguments to expand.\n:param user: Expand user home directory.\n:param env: Expand environment variables.\n:param glob_recursive: ``**`` matches directories recursively.\n\n.. versionchanged:: 8.1\n    Invalid glob patterns are treated as empty expansions rather\n    than raising an error.\n\n.. versionadded:: 8.0\n\n:meta private:"
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "wrapper",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "open",
+      "module": "src\\click\\utils.py",
+      "docstring": "Opens the file if it's not yet open.  This call might fail with\na :exc:`FileError`.  Not handling this error will produce an error\nthat Click shows."
+    },
+    {
+      "name": "close",
+      "module": "src\\click\\utils.py",
+      "docstring": "Closes the underlying file, no matter what."
+    },
+    {
+      "name": "close_intelligently",
+      "module": "src\\click\\utils.py",
+      "docstring": "This function only closes the file if it was opened by the lazy\nfile wrapper.  For instance this will never close stdin."
+    },
+    {
+      "name": "__enter__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__exit__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__iter__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__enter__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__exit__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__iter__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "flush",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "_make_text_stream",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "is_ascii_encoding",
+      "module": "src\\click\\_compat.py",
+      "docstring": "Checks if a given encoding is ascii."
+    },
+    {
+      "name": "get_best_encoding",
+      "module": "src\\click\\_compat.py",
+      "docstring": "Returns the default stream encoding if not found."
+    },
+    {
+      "name": "_is_binary_reader",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_is_binary_writer",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_find_binary_reader",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_find_binary_writer",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_stream_is_misconfigured",
+      "module": "src\\click\\_compat.py",
+      "docstring": "A stream is misconfigured if its encoding is ASCII."
+    },
+    {
+      "name": "_is_compat_stream_attr",
+      "module": "src\\click\\_compat.py",
+      "docstring": "A stream attribute is compatible if it is equal to the\ndesired value or the desired value is unset and the attribute\nhas a value."
+    },
+    {
+      "name": "_is_compatible_text_stream",
+      "module": "src\\click\\_compat.py",
+      "docstring": "Check if a stream's encoding and errors attributes are\ncompatible with the desired values."
+    },
+    {
+      "name": "_force_correct_text_stream",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_force_correct_text_reader",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_force_correct_text_writer",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_binary_stdin",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_binary_stdout",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_binary_stderr",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_text_stdin",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_text_stdout",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_text_stderr",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_wrap_io_open",
+      "module": "src\\click\\_compat.py",
+      "docstring": "Handles not passing ``encoding`` and ``errors`` in binary mode."
+    },
+    {
+      "name": "open_stream",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "strip_ansi",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_is_jupyter_kernel_output",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "should_strip_ansi",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "term_len",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "isatty",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_make_cached_stream_func",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__del__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "isatty",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "read1",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "readable",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "writable",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "seekable",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "name",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "close",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__enter__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__exit__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_argv_encoding",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_argv_encoding",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_windows_console_stream",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "func",
+      "module": "src\\click\\_compat.py",
+      "docstring": ""
+    },
+    {
+      "name": "_resolve_pager_command",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Resolve a pager ``argv`` to an absolute command path and its parameters.\n\nThe command is looked up with :func:`shutil.which`, which the\n:mod:`subprocess` docs recommend on every platform for an unqualified name:\nhttps://docs.python.org/3/library/subprocess.html#popen-constructor\n\nReturns ``None`` when there is no command to run or it is not on the path,\nleaving the caller to pick a fallback."
+    },
+    {
+      "name": "_pager_contextmanager",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Decide what method to use for paging through text."
+    },
+    {
+      "name": "get_pager_file",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection."
+    },
+    {
+      "name": "_less_uses_raw_mode",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Detect a raw-control-characters request in a ``less`` invocation.\n\nParses the tokens of the ``LESS`` environment variable and the command\nline: only short-option clusters (``-R``, ``-rX``, ``-XrY``) and the\n``--raw-control-chars`` long option request raw mode. Filenames and\nlong-option values may carry the letter ``r`` without being such a\nrequest."
+    },
+    {
+      "name": "_pipepager",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Page through text by feeding it to another program.\n\nInvokes the pager via :class:`subprocess.Popen` with an ``argv`` list.\n\nInvoking a pager through this might support colors: if piping to\n``less`` and the user hasn't decided on colors, ``LESS=-R`` is set\nautomatically."
+    },
+    {
+      "name": "_tempfilepager",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Page through text by invoking a program on a temporary file.\n\nUsed as the primary pager strategy on Windows (where piping to\n``more`` adds spurious ``\\r\\n``), and as a fallback on other\nplatforms. The command is invoked with any parameters from ``PAGER``\nfollowed by the temporary file name."
+    },
+    {
+      "name": "_nullpager",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Simply print unformatted text. This is the ultimate fallback.\n\nThe stream comes from elsewhere (typically ``sys.stdout``), so its lifecycle\nis left untouched: :class:`_PagerWriter` never closes what it wraps, and it\nis the only thing :func:`get_pager_file` hands to the caller."
+    },
+    {
+      "name": "open_url",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "_translate_ch_to_exc",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__enter__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__exit__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__iter__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__next__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "render_finish",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "pct",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "time_per_iteration",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "eta",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_eta",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_pos",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_pct",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_bar",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "format_progress_line",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "render_progress",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "make_step",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "update",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Update the progress bar by advancing a specified number of\nsteps, and optionally set the ``current_item`` for this new\nposition.\n\n:param n_steps: Number of steps to advance.\n:param current_item: Optional item to set as ``current_item``\n    for the updated position.\n\n.. versionchanged:: 8.0\n    Added the ``current_item`` optional parameter.\n\n.. versionchanged:: 8.0\n    Only render when the number of steps meets the\n    ``update_min_steps`` threshold."
+    },
+    {
+      "name": "finish",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "generator",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Return a generator which yields the items added to the bar\nduring construction, and updates the progress bar *after* the\nyielded block returns."
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "write",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "writelines",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "flush",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "close",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_editor",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit_files",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": "Open files in the user's editor."
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "edit",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "_unquote_file",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "raw_terminal",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "getchar",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "raw_terminal",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "getchar",
+      "module": "src\\click\\_termui_impl.py",
+      "docstring": ""
+    },
+    {
+      "name": "_truncate_visible",
+      "module": "src\\click\\_textwrap.py",
+      "docstring": "Return the longest prefix of ``text`` containing at most ``n`` visible\ncharacters.\n\nANSI escape sequences inside the prefix are kept intact and do not count\ntoward the visible width. A cut is never placed inside an escape sequence."
+    },
+    {
+      "name": "_handle_long_word",
+      "module": "src\\click\\_textwrap.py",
+      "docstring": ""
+    },
+    {
+      "name": "_wrap_chunks",
+      "module": "src\\click\\_textwrap.py",
+      "docstring": "Wrap chunks counting widths in visible characters.\n\nMirrors the algorithm of :meth:`textwrap.TextWrapper._wrap_chunks`\nwith every width measurement routed through\n:func:`click._compat.term_len` instead of :func:`len`, so ANSI escape\nbytes in chunks, indents, or the placeholder do not inflate the count.\n\n.. seealso::\n    :class:`textwrap.TextWrapper` in the Python standard library documentation:\n    https://docs.python.org/3/library/textwrap.html#textwrap.TextWrapper\n\n    Reference implementation in CPython:\n    https://github.com/python/cpython/blob/main/Lib/textwrap.py"
+    },
+    {
+      "name": "extra_indent",
+      "module": "src\\click\\_textwrap.py",
+      "docstring": ""
+    },
+    {
+      "name": "indent_only",
+      "module": "src\\click\\_textwrap.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\_utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__copy__",
+      "module": "src\\click\\_utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__deepcopy__",
+      "module": "src\\click\\_utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "__reduce_ex__",
+      "module": "src\\click\\_utils.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_text_stdin",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_text_stdout",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_text_stderr",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "_is_console",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_windows_console_stream",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "get_buffer",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "isatty",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "readable",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "readinto",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "writable",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "_get_error_message",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "write",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "__init__",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "name",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "write",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "writelines",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "isatty",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "__repr__",
+      "module": "src\\click\\_winconsole.py",
+      "docstring": ""
+    },
+    {
+      "name": "__getattr__",
+      "module": "src\\click\\__init__.py",
+      "docstring": ""
+    }
+  ],
+  "classes": [
+    {
+      "name": "ParameterSource",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Context",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Command",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "_FakeSubclassCheck",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "_BaseCommand",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Group",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "_MultiCommand",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "CommandCollection",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Parameter",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Option",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "Argument",
+      "module": "src\\click\\core.py"
+    },
+    {
+      "name": "ClickException",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "UsageError",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "BadParameter",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "MissingParameter",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "NoSuchOption",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "NoSuchCommand",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "BadOptionUsage",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "BadArgumentUsage",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "NoArgsIsHelpError",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "FileError",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "Abort",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "Exit",
+      "module": "src\\click\\exceptions.py"
+    },
+    {
+      "name": "HelpFormatter",
+      "module": "src\\click\\formatting.py"
+    },
+    {
+      "name": "_Option",
+      "module": "src\\click\\parser.py"
+    },
+    {
+      "name": "_Argument",
+      "module": "src\\click\\parser.py"
+    },
+    {
+      "name": "_ParsingState",
+      "module": "src\\click\\parser.py"
+    },
+    {
+      "name": "_OptionParser",
+      "module": "src\\click\\parser.py"
+    },
+    {
+      "name": "CompletionItem",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "_SourceVarsDict",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "ShellComplete",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "BashComplete",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "ZshComplete",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "FishComplete",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "PowerShellComplete",
+      "module": "src\\click\\shell_completion.py"
+    },
+    {
+      "name": "EchoingStdin",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "_FDCapture",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "BytesIOCopy",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "StreamMixer",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "_NamedTextIOWrapper",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "Result",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "CliRunner",
+      "module": "src\\click\\testing.py"
+    },
+    {
+      "name": "ParamTypeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "ParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "CompositeParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FuncParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "UnprocessedParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "StringParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "Choice",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "DateTimeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "DateTime",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "_NumberParamTypeBase",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "_NumberRangeBase",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "IntParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "IntRange",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FloatParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FloatRange",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "BoolParamType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "UUIDParameterType",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FileInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "File",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "PathInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "Path",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "TupleInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "Tuple",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "OptionHelpExtra",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FuncParamTypeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "FuncParamTypeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "ChoiceInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "ChoiceInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "NumberRangeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "NumberRangeInfoDict",
+      "module": "src\\click\\types.py"
+    },
+    {
+      "name": "_LazyFile",
+      "module": "src\\click\\utils.py"
+    },
+    {
+      "name": "_KeepOpenFile",
+      "module": "src\\click\\utils.py"
+    },
+    {
+      "name": "_PacifyFlushWrapper",
+      "module": "src\\click\\utils.py"
+    },
+    {
+      "name": "_NonClosingTextIOWrapper",
+      "module": "src\\click\\_compat.py"
+    },
+    {
+      "name": "_FixupStream",
+      "module": "src\\click\\_compat.py"
+    },
+    {
+      "name": "_AtomicFile",
+      "module": "src\\click\\_compat.py"
+    },
+    {
+      "name": "ProgressBar",
+      "module": "src\\click\\_termui_impl.py"
+    },
+    {
+      "name": "_PagerWriter",
+      "module": "src\\click\\_termui_impl.py"
+    },
+    {
+      "name": "Editor",
+      "module": "src\\click\\_termui_impl.py"
+    },
+    {
+      "name": "TextWrapper",
+      "module": "src\\click\\_textwrap.py"
+    },
+    {
+      "name": "Sentinel",
+      "module": "src\\click\\_utils.py"
+    },
+    {
+      "name": "_WindowsConsoleRawIOBase",
+      "module": "src\\click\\_winconsole.py"
+    },
+    {
+      "name": "_WindowsConsoleReader",
+      "module": "src\\click\\_winconsole.py"
+    },
+    {
+      "name": "_WindowsConsoleWriter",
+      "module": "src\\click\\_winconsole.py"
+    },
+    {
+      "name": "ConsoleStream",
+      "module": "src\\click\\_winconsole.py"
+    },
+    {
+      "name": "Py_buffer",
+      "module": "src\\click\\_winconsole.py"
+    }
+  ],
+  "test_files": [
+    "tests\\test_abort_interrupt.py",
+    "tests\\test_arguments.py",
+    "tests\\test_basic.py",
+    "tests\\test_chain.py",
+    "tests\\test_commands.py",
+    "tests\\test_command_decorators.py",
+    "tests\\test_compat.py",
+    "tests\\test_context.py",
+    "tests\\test_custom_classes.py",
+    "tests\\test_defaults.py",
+    "tests\\test_deprecations.py",
+    "tests\\test_formatting.py",
+    "tests\\test_imports.py",
+    "tests\\test_info_dict.py",
+    "tests\\test_normalization.py",
+    "tests\\test_options.py",
+    "tests\\test_parser.py",
+    "tests\\test_shell_completion.py",
+    "tests\\test_stream_lifecycle.py",
+    "tests\\test_termui.py",
+    "tests\\test_testing.py",
+    "tests\\test_exceptions\\test_FileError.py",
+    "tests\\test_types\\test_Choice.py",
+    "tests\\test_types\\test_convert_type.py",
+    "tests\\test_types\\test_File.py",
+    "tests\\test_types\\test_FloatRange.py",
+    "tests\\test_types\\test_FuncParamType.py",
+    "tests\\test_types\\test_IntRange.py",
+    "tests\\test_types\\test_ParamType.py",
+    "tests\\test_types\\test_Path.py",
+    "tests\\test_utils\\test_confirm.py",
+    "tests\\test_utils\\test_echo.py",
+    "tests\\test_utils\\test_echo_via_pager.py",
+    "tests\\test_utils\\test_format_filename.py",
+    "tests\\test_utils\\test_KeepOpenFile.py",
+    "tests\\test_utils\\test_LazyFile.py",
+    "tests\\test_utils\\test_make_default_short_help.py",
+    "tests\\test_utils\\test_open_file.py",
+    "tests\\test_utils\\test_prompt.py",
+    "tests\\test_utils\\test_sentinel.py",
+    "tests\\test_utils\\test_style.py",
+    "tests\\test_utils\\test__detect_program_name.py",
+    "tests\\test_utils\\test__expand_args.py"
+  ]
+}

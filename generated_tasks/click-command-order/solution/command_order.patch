@@ -1,0 +1,43 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a2b5f43 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1733,11 +1733,12 @@ class Group(Command):
+         commands: cabc.MutableMapping[str, Command]
+         | cabc.Sequence[Command]
+         | None = None,
++        
+         invoke_without_command: bool = False,
+         no_args_is_help: bool | None = None,
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+-        result_callback: t.Callable[..., t.Any] | None = None,
++        result_callback: t.Callable[..., t.Any] | None = None,command_order: cabc.Sequence[str] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1749,6 +1750,7 @@ class Group(Command):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self.command_order = tuple(command_order or ())
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1961,10 +1963,13 @@ class Group(Command):
+         object if it exists or returns ``None``.
+         """
+         return self.commands.get(cmd_name)
+-
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        """Returns subcommands in configured order, then alphabetical order."""
++        ordered = list(dict.fromkeys(
++            name for name in self.command_order if name in self.commands
++        ))
++        remaining = sorted(name for name in self.commands if name not in ordered)
++        return ordered + remaining
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)

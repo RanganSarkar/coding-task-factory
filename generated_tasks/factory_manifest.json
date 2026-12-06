@@ -1,0 +1,149 @@
+{
+  "factory": "Click Task Factory",
+  "repository": "pallets/click",
+  "repository_version": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "language": "Python",
+  "test_framework": "pytest",
+  "harbor_version": "0.25.0",
+  "analysis": {
+    "modules": 17,
+    "functions": 583,
+    "classes": 88,
+    "test_files": 43
+  },
+  "generation_method": "Repository analysis followed by automated packaging of five curated, independently validated feature tasks.",
+  "tasks": [
+    {
+      "directory": "click-command-order",
+      "name": "innodata/click-command-order",
+      "description": "Add configurable command ordering to Click groups",
+      "version": "1.0.0",
+      "instruction": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\click-command-order\\instruction.md"
+    },
+    {
+      "directory": "cli-runner-context-settings",
+      "name": "innodata/cli-runner-context-settings",
+      "description": "Add invocation-level context settings to CliRunner",
+      "version": "1.0.0",
+      "instruction": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\cli-runner-context-settings\\instruction.md"
+    },
+    {
+      "directory": "parameter-spec",
+      "name": "innodata/parameter-spec",
+      "description": "Add a consistent specification API to Click parameters",
+      "version": "1.0.0",
+      "instruction": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\parameter-spec\\instruction.md"
+    },
+    {
+      "directory": "control-character-echo",
+      "name": "innodata/control-character-echo",
+      "description": "Display stdin control characters clearly in CliRunner",
+      "version": "1.0.0",
+      "instruction": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\control-character-echo\\instruction.md"
+    },
+    {
+      "directory": "help-word-wrapping",
+      "name": "innodata/help-word-wrapping",
+      "description": "Keep hyphenated and long words whole in Click help text",
+      "version": "1.0.0",
+      "instruction": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\help-word-wrapping\\instruction.md"
+    }
+  ],
+  "packages": [
+    {
+      "name": "click-command-order",
+      "source": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\click-command-order",
+      "output": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\generated_tasks\\click-command-order",
+      "files": [
+        ".gitignore",
+        "fail_to_pass.json",
+        "instruction.md",
+        "pass_to_pass.json",
+        "README.md",
+        "task.toml",
+        "environment\\Dockerfile",
+        "solution\\command_order.patch",
+        "solution\\solve.sh",
+        "tests\\Dockerfile",
+        "tests\\test.sh",
+        "tests\\test_outputs.py"
+      ],
+      "status": "packaged"
+    },
+    {
+      "name": "cli-runner-context-settings",
+      "source": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\cli-runner-context-settings",
+      "output": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\generated_tasks\\cli-runner-context-settings",
+      "files": [
+        ".gitignore",
+        "fail_to_pass.json",
+        "instruction.md",
+        "pass_to_pass.json",
+        "README.md",
+        "task.toml",
+        "environment\\Dockerfile",
+        "solution\\cli_runner_context_settings.patch",
+        "solution\\solve.sh",
+        "tests\\Dockerfile",
+        "tests\\test.sh",
+        "tests\\test_outputs.py"
+      ],
+      "status": "packaged"
+    },
+    {
+      "name": "parameter-spec",
+      "source": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\parameter-spec",
+      "output": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\generated_tasks\\parameter-spec",
+      "files": [
+        "fail_to_pass.json",
+        "instruction.md",
+        "pass_to_pass.json",
+        "task.toml",
+        "environment\\Dockerfile",
+        "solution\\parameter_spec.patch",
+        "solution\\solve.sh",
+        "tests\\Dockerfile",
+        "tests\\test.sh",
+        "tests\\test_outputs.py"
+      ],
+      "status": "packaged"
+    },
+    {
+      "name": "control-character-echo",
+      "source": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\control-character-echo",
+      "output": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\generated_tasks\\control-character-echo",
+      "files": [
+        "fail_to_pass.json",
+        "instruction.md",
+        "pass_to_pass.json",
+        "task.toml",
+        "environment\\Dockerfile",
+        "solution\\control_chars.patch",
+        "solution\\solve.sh",
+        "tests\\Dockerfile",
+        "tests\\test.sh",
+        "tests\\test_outputs.py"
+      ],
+      "status": "packaged"
+    },
+    {
+      "name": "help-word-wrapping",
+      "source": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\harbor_tasks\\help-word-wrapping",
+      "output": "C:\\Users\\Rangan\\Desktop\\ai-task-generator\\generated_tasks\\help-word-wrapping",
+      "files": [
+        "fail_to_pass.json",
+        "instruction.md",
+        "pass_to_pass.json",
+        "task.toml",
+        "environment\\Dockerfile",
+        "solution\\help_wrapping.patch",
+        "solution\\solve.sh",
+        "tests\\Dockerfile",
+        "tests\\test.sh",
+        "tests\\test_outputs.py"
+      ],
+      "status": "packaged"
+    }
+  ]
+}

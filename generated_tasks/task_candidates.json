@@ -1,0 +1,788 @@
+[
+  {
+    "id": "click-feature-001",
+    "name": "Command execution hooks",
+    "description": "Allow reusable callbacks around command execution.",
+    "keywords": [
+      "invoke",
+      "callback",
+      "command"
+    ],
+    "novelty_analysis": {
+      "feature": "Command execution hooks",
+      "status": "needs_manual_review",
+      "exact_phrase_matches": [],
+      "keyword_evidence": [
+        {
+          "file": "src\\click\\core.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\decorators.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\exceptions.py",
+          "matched_keywords": [
+            "callback",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\parser.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\shell_completion.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\termui.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\testing.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\types.py",
+          "matched_keywords": [
+            "callback",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\utils.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\_termui_impl.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\__init__.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_abort_interrupt.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_arguments.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_basic.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_chain.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_commands.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_command_decorators.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_context.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_custom_classes.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_defaults.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_deprecations.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_formatting.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_info_dict.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_normalization.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_options.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_parser.py",
+          "matched_keywords": [
+            "command"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_shell_completion.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_stream_lifecycle.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_termui.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_testing.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_types\\test_Path.py",
+          "matched_keywords": [
+            "invoke",
+            "callback",
+            "command"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_utils\\test_confirm.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_utils\\test_echo.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_utils\\test_open_file.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_utils\\test_prompt.py",
+          "matched_keywords": [
+            "invoke",
+            "command"
+          ],
+          "match_count": 2
+        }
+      ],
+      "review_required": true
+    },
+    "status": "needs_manual_review"
+  },
+  {
+    "id": "click-feature-002",
+    "name": "Command groups with custom ordering",
+    "description": "Allow users to define command display order.",
+    "keywords": [
+      "list_commands",
+      "format_commands",
+      "sort"
+    ],
+    "novelty_analysis": {
+      "feature": "Command groups with custom ordering",
+      "status": "needs_manual_review",
+      "exact_phrase_matches": [],
+      "keyword_evidence": [
+        {
+          "file": "src\\click\\core.py",
+          "matched_keywords": [
+            "list_commands",
+            "format_commands",
+            "sort"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\formatting.py",
+          "matched_keywords": [
+            "sort"
+          ],
+          "match_count": 1
+        }
+      ],
+      "review_required": true
+    },
+    "status": "needs_manual_review"
+  },
+  {
+    "id": "click-feature-003",
+    "name": "Parameter validation helpers",
+    "description": "Provide reusable validation helpers for parameters.",
+    "keywords": [
+      "ParamType",
+      "convert",
+      "validate"
+    ],
+    "novelty_analysis": {
+      "feature": "Parameter validation helpers",
+      "status": "needs_manual_review",
+      "exact_phrase_matches": [],
+      "keyword_evidence": [
+        {
+          "file": "src\\click\\core.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert",
+            "validate"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\decorators.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\termui.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\types.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert",
+            "validate"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\utils.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\__init__.py",
+          "matched_keywords": [
+            "ParamType"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_defaults.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_formatting.py",
+          "matched_keywords": [
+            "ParamType"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_info_dict.py",
+          "matched_keywords": [
+            "ParamType"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_options.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert",
+            "validate"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_termui.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_types\\test_convert_type.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_types\\test_File.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_types\\test_FloatRange.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_types\\test_FuncParamType.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_types\\test_IntRange.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_types\\test_ParamType.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_types\\test_Path.py",
+          "matched_keywords": [
+            "convert"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_utils\\test_prompt.py",
+          "matched_keywords": [
+            "ParamType",
+            "convert"
+          ],
+          "match_count": 2
+        }
+      ],
+      "review_required": true
+    },
+    "status": "needs_manual_review"
+  },
+  {
+    "id": "click-feature-004",
+    "name": "Shell completion filtering",
+    "description": "Allow custom filtering of completion results.",
+    "keywords": [
+      "shell_complete",
+      "CompletionItem",
+      "incomplete"
+    ],
+    "novelty_analysis": {
+      "feature": "Shell completion filtering",
+      "status": "needs_manual_review",
+      "exact_phrase_matches": [],
+      "keyword_evidence": [
+        {
+          "file": "src\\click\\core.py",
+          "matched_keywords": [
+            "shell_complete",
+            "CompletionItem",
+            "incomplete"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\shell_completion.py",
+          "matched_keywords": [
+            "shell_complete",
+            "CompletionItem",
+            "incomplete"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\types.py",
+          "matched_keywords": [
+            "shell_complete",
+            "CompletionItem",
+            "incomplete"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_shell_completion.py",
+          "matched_keywords": [
+            "shell_complete",
+            "CompletionItem",
+            "incomplete"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_types\\test_File.py",
+          "matched_keywords": [
+            "incomplete"
+          ],
+          "match_count": 1
+        }
+      ],
+      "review_required": true
+    },
+    "status": "needs_manual_review"
+  },
+  {
+    "id": "click-feature-005",
+    "name": "Context configuration inheritance",
+    "description": "Provide configurable inheritance of context settings.",
+    "keywords": [
+      "Context",
+      "context_settings",
+      "parent"
+    ],
+    "novelty_analysis": {
+      "feature": "Context configuration inheritance",
+      "status": "needs_manual_review",
+      "exact_phrase_matches": [],
+      "keyword_evidence": [
+        {
+          "file": "src\\click\\core.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings",
+            "parent"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "src\\click\\decorators.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\exceptions.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\formatting.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\globals.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\parser.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\shell_completion.py",
+          "matched_keywords": [
+            "Context",
+            "parent"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\termui.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\testing.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\types.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\utils.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "src\\click\\_termui_impl.py",
+          "matched_keywords": [
+            "Context",
+            "parent"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "src\\click\\__init__.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_arguments.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_basic.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_commands.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_context.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings",
+            "parent"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_custom_classes.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_defaults.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings",
+            "parent"
+          ],
+          "match_count": 3
+        },
+        {
+          "file": "tests\\test_deprecations.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_formatting.py",
+          "matched_keywords": [
+            "Context",
+            "context_settings"
+          ],
+          "match_count": 2
+        },
+        {
+          "file": "tests\\test_info_dict.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_normalization.py",
+          "matched_keywords": [
+            "context_settings"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_options.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_parser.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_shell_completion.py",
+          "matched_keywords": [
+            "parent"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_stream_lifecycle.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        },
+        {
+          "file": "tests\\test_types\\test_Path.py",
+          "matched_keywords": [
+            "Context"
+          ],
+          "match_count": 1
+        }
+      ],
+      "review_required": true
+    },
+    "status": "needs_manual_review"
+  }
+]
